@@ -117,12 +117,12 @@ h1.display em{font-style:normal;color:var(--mp-lilac)}
 .art{position:relative;min-width:0}
 .stack{position:relative;display:flex;justify-content:center;align-items:flex-end;padding:var(--s2) 0 0}
 .stack::before{content:"";position:absolute;left:50%;top:46%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(199,125,255,.5),rgba(199,125,255,0) 66%);filter:blur(10px);pointer-events:none}
-.ph{position:relative;flex:none;padding:0;border:0;background:var(--mp-black);cursor:pointer;aspect-ratio:1/2.02;box-shadow:0 0 0 1.5px rgba(224,170,255,.28),0 26px 60px rgba(17,6,34,.55);transition:transform .4s var(--ease)}
+.ph{position:relative;flex:none;padding:0;border:0;background:var(--mp-black);cursor:pointer;aspect-ratio:1/2.17;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 1px rgba(224,170,255,.24),0 26px 60px rgba(17,6,34,.55);transition:transform .4s var(--ease)}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:top;background:var(--mp-deep)}
-.ph::after{content:"";position:absolute;top:8px;left:50%;width:30%;height:7px;transform:translateX(-50%);border-radius:var(--r-pill);background:var(--mp-black)}
-.ph.c{width:150px;padding:5px;border-radius:28px;z-index:3;animation:float 7s ease-in-out infinite}.ph.c img{border-radius:23px}
-.ph.l,.ph.r{width:112px;padding:4px;border-radius:22px;z-index:2;margin-bottom:var(--s4)}
-.ph.l img,.ph.r img{border-radius:18px}
+.ph::after{content:"";position:absolute;top:7px;left:50%;width:24%;height:5px;transform:translateX(-50%);border-radius:var(--r-pill);background:var(--mp-black)}
+.ph.c{width:150px;padding:3px;border-radius:24px;z-index:3;animation:float 7s ease-in-out infinite}.ph.c img{border-radius:21px}
+.ph.l,.ph.r{width:112px;padding:3px;border-radius:19px;z-index:2;margin-bottom:var(--s4)}
+.ph.l img,.ph.r img{border-radius:16px}
 .ph.l{margin-right:-34px;transform:rotate(-6deg) translateY(10px)}
 .ph.r{margin-left:-34px;transform:rotate(6deg) translateY(10px)}
 .ph:hover{transform:translateY(-6px) rotate(0)}
@@ -134,9 +134,9 @@ h1.display em{font-style:normal;color:var(--mp-lilac)}
 .pgs{display:flex;gap:var(--s4);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--s5);padding:var(--s2) var(--s5) var(--s4);margin:0 calc(var(--s5) * -1);scrollbar-width:none}
 .pgs::-webkit-scrollbar{display:none}
 .pg{flex:none;width:68%;max-width:300px;scroll-snap-align:start;padding:0;border:0;background:none;text-align:left;cursor:pointer}
-.pg .fr{position:relative;display:block;aspect-ratio:1/1.5;padding:5px;border-radius:28px;background:var(--mp-black);overflow:hidden;box-shadow:0 18px 40px rgba(36,0,70,.22);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.pg .fr{position:relative;display:block;aspect-ratio:1/1.6;padding:3px;border-radius:26px;background:var(--mp-black);overflow:hidden;box-shadow:0 18px 40px rgba(36,0,70,.22);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .pg .fr img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:23px;background:var(--mp-deep)}
-.pg .fr::after{content:"";position:absolute;inset:auto 0 0 0;height:36%;border-radius:0 0 28px 28px;background:linear-gradient(to top,rgba(36,0,70,.82),transparent)}
+.pg .fr::after{content:"";position:absolute;inset:auto 0 0 0;height:36%;border-radius:0 0 26px 26px;background:linear-gradient(to top,rgba(36,0,70,.82),transparent)}
 .pg:hover .fr{transform:translateY(-6px);box-shadow:0 26px 50px rgba(123,44,191,.35)}
 .pg b{display:block;margin-top:var(--s4);font:600 20px/1.25 var(--mp-font-display);letter-spacing:-.01em}
 .pg span.r{display:block;font-size:14px;color:var(--mp-ink-2)}
@@ -257,16 +257,16 @@ footer a{color:var(--mp-purple);font-weight:500}
 .show-modal{align-items:center}
 .stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--s4);width:100%;height:100%;padding:var(--s4) var(--s4) max(var(--s4),env(safe-area-inset-bottom))}
 .stage .x{top:var(--s3);right:var(--s3);background:var(--mp-offwhite)}
-.tabs{display:flex;gap:var(--s2);margin-top:var(--s1);padding-right:56px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs{flex:none;display:flex;gap:var(--s2);margin-top:var(--s1);padding-right:56px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;min-height:40px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:rgba(244,244,244,.14);color:var(--mp-offwhite);font:500 14px var(--mp-font-text);cursor:pointer;transition:background var(--t),color var(--t)}
 .tabs button[aria-selected=true]{background:var(--mp-offwhite);color:var(--mp-purple);font-weight:600}
-.iphone{position:relative;flex:1 1 auto;min-height:0;width:min(100%,392px);padding:10px;border-radius:52px;background:var(--mp-black);box-shadow:0 0 0 2px var(--mp-deep),0 0 0 3.5px rgba(224,170,255,.3),0 30px 80px rgba(17,17,17,.55)}
+.iphone{position:relative;flex:0 1 auto;min-height:0;height:100%;max-width:100%;aspect-ratio:9/19.5;padding:6px;border-radius:50px;background:var(--mp-black);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18),0 0 0 2px var(--mp-deep),0 0 0 3.5px rgba(224,170,255,.3),0 30px 80px rgba(17,17,17,.55)}
 .iphone::before,.iphone::after{content:"";position:absolute;width:3px;background:var(--mp-black);border-radius:2px}
-.iphone::before{left:-5px;top:120px;height:56px;box-shadow:0 76px 0 var(--mp-black)}
-.iphone::after{right:-5px;top:150px;height:84px}
-.iphone .scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--mp-panel)}
-.iphone .isl{position:absolute;z-index:3;top:10px;left:50%;width:96px;height:26px;transform:translateX(-50%);border-radius:var(--r-pill);background:var(--mp-black);pointer-events:none}
+.iphone::before{left:-4px;top:15%;height:6%;box-shadow:0 70px 0 var(--mp-black)}
+.iphone::after{right:-4px;top:20%;height:11%}
+.iphone .scr{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--mp-panel)}
+.iphone .isl{position:absolute;z-index:3;top:9px;left:50%;width:28%;height:3.4%;transform:translateX(-50%);border-radius:var(--r-pill);background:var(--mp-black);pointer-events:none}
 .iphone iframe{display:block;width:100%;height:100%;border:0;background:var(--mp-offwhite)}
 .loadmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mp-ink-3);font-size:14px;background:var(--mp-panel)}
 .stage .after{display:grid;gap:var(--s2);justify-items:center;width:100%;max-width:392px}
@@ -292,7 +292,7 @@ footer a{color:var(--mp-purple);font-weight:500}
   .sheet{border-radius:var(--r-lg);padding:var(--s10) var(--s8) var(--s8);max-height:92%}
 }
 @media(max-width:639px){
-  .iphone{width:100%;padding:0;border-radius:0;background:transparent;box-shadow:none}
+  .iphone{width:100%;height:auto;flex:1 1 auto;aspect-ratio:auto;padding:0;border-radius:0;background:transparent;box-shadow:none}
   .iphone::before,.iphone::after,.iphone .isl{display:none}
   .iphone .scr{border-radius:var(--r-lg)}
   .show-modal .stage{padding:var(--s3) var(--s3) max(var(--s3),env(safe-area-inset-bottom));gap:var(--s3)}
@@ -308,13 +308,13 @@ footer a{color:var(--mp-purple);font-weight:500}
   .hero .offer .btn{width:auto;min-width:300px}
   .safe{justify-content:flex-start}
   .stack{padding-top:var(--s6)}
-  .ph.c{width:290px;padding:7px;border-radius:44px}.ph.c img{border-radius:37px}
-  .ph.l,.ph.r{width:228px;padding:6px;border-radius:36px}.ph.l img,.ph.r img{border-radius:30px}
+  .ph.c{width:290px;padding:5px;border-radius:44px}.ph.c img{border-radius:39px}
+  .ph.l,.ph.r{width:228px;padding:4px;border-radius:36px}.ph.l img,.ph.r img{border-radius:32px}
   .ph.l{margin-right:-64px;transform:rotate(-7deg) translateY(24px)}.ph.r{margin-left:-64px;transform:rotate(7deg) translateY(24px)}
-  .ph::after{top:12px;height:9px}
+  .ph::after{top:11px;height:8px}
   .pgs{gap:var(--s6);margin:0;padding:0 0 var(--s2)}
   .pg{width:252px;max-width:none}
-  .pg .fr{aspect-ratio:1/1.5}
+  .pg .fr{aspect-ratio:1/1.6}
   #pg-nav{display:flex}
   .rail{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;grid-template-rows:380px 270px;gap:var(--s4);overflow:visible;margin:0;padding:0}
   .shot{width:auto;max-width:none;aspect-ratio:auto}
@@ -363,9 +363,9 @@ footer a{color:var(--mp-purple);font-weight:500}
 
     <div class="art">
       <div class="stack" aria-label="Exemplos reais de páginas profissionais">
-        <button class="ph l" type="button" data-show="patricia" aria-label="Explorar a página de Patrícia Zach"><img src="assets/paginas/patricia.webp" width="480" height="960" alt="" loading="lazy" decoding="async"></button>
-        <button class="ph c" type="button" data-show="moises" aria-label="Explorar a página de Moisés Oliveira"><img src="assets/paginas/moises.webp" width="480" height="960" alt="" fetchpriority="high" decoding="async"></button>
-        <button class="ph r" type="button" data-show="izabela" aria-label="Explorar a página de Izabela Toledo"><img src="assets/paginas/izabela.webp" width="480" height="960" alt="" loading="lazy" decoding="async"></button>
+        <button class="ph l" type="button" data-show="patricia" aria-label="Explorar a página de Patrícia Zach"><img src="assets/paginas/patricia.webp" width="480" height="1042" alt="" loading="lazy" decoding="async"></button>
+        <button class="ph c" type="button" data-show="moises" aria-label="Explorar a página de Moisés Oliveira"><img src="assets/paginas/moises.webp" width="480" height="1042" alt="" fetchpriority="high" decoding="async"></button>
+        <button class="ph r" type="button" data-show="izabela" aria-label="Explorar a página de Izabela Toledo"><img src="assets/paginas/izabela.webp" width="480" height="1042" alt="" loading="lazy" decoding="async"></button>
       </div>
       <p class="hint">Toque em uma página para explorar.</p>
     </div>
@@ -388,13 +388,13 @@ footer a{color:var(--mp-purple);font-weight:500}
     <h2 class="t2" id="pag-t">Conheça o Meu Pitch na prática.</h2>
     <p class="sub">Explore páginas profissionais reais e descubra como diferentes negócios apresentam seu valor.</p>
     <div class="pgs">
-      <button class="pg" type="button" data-show="moises"><span class="fr"><img src="assets/paginas/moises.webp" width="480" height="960" alt="Página profissional de Moisés Oliveira" loading="lazy" decoding="async"></span><b>Moisés Oliveira</b><span class="r">Estrategista em networking e vendas</span><em>Explorar página</em></button>
-      <button class="pg" type="button" data-show="patricia"><span class="fr"><img src="assets/paginas/patricia.webp" width="480" height="960" alt="Página profissional de Patrícia Zach" loading="lazy" decoding="async"></span><b>Patrícia Zach</b><span class="r">Comunicação, mentorias e posicionamento</span><em>Explorar página</em></button>
-      <button class="pg" type="button" data-show="izabela"><span class="fr"><img src="assets/paginas/izabela.webp" width="480" height="960" alt="Página profissional de Izabela Toledo" loading="lazy" decoding="async"></span><b>Izabela Toledo</b><span class="r">Empresária, comunicadora e escritora</span><em>Explorar página</em></button>
-      <button class="pg" type="button" data-show="draana"><span class="fr"><img src="assets/paginas/draanaclaudia.webp" width="480" height="960" alt="Página profissional da Drª Ana Cláudia Gonçalves" loading="lazy" decoding="async"></span><b>Drª Ana Cláudia Gonçalves</b><span class="r">Harmonização corporal e rejuvenescimento</span><em>Explorar página</em></button>
-      <button class="pg" type="button" data-show="bruna"><span class="fr"><img src="assets/paginas/brunatomazetti.webp" width="480" height="960" alt="Página profissional da Drª Bruna Tomazetti" loading="lazy" decoding="async"></span><b>Drª Bruna Tomazetti</b><span class="r">Psicóloga e mentora de alta performance emocional</span><em>Explorar página</em></button>
-      <button class="pg" type="button" data-show="chales"><span class="fr"><img src="assets/paginas/chalesdolagocaldasnovas.webp" width="480" height="960" alt="Página profissional dos Chalés do Lago, em Caldas Novas" loading="lazy" decoding="async"></span><b>Chalés do Lago</b><span class="r">Hospedagem de frente para o lago, em Caldas Novas</span><em>Explorar página</em></button>
-      <button class="pg" type="button" data-show="carol"><span class="fr"><img src="assets/paginas/carolpulcineli.webp" width="480" height="960" alt="Página profissional de Carol Pulcineli" loading="lazy" decoding="async"></span><b>Carol Pulcineli</b><span class="r">Assessoria em eventos de alto padrão</span><em>Explorar página</em></button>
+      <button class="pg" type="button" data-show="moises"><span class="fr"><img src="assets/paginas/moises.webp" width="480" height="1042" alt="Página profissional de Moisés Oliveira" loading="lazy" decoding="async"></span><b>Moisés Oliveira</b><span class="r">Estrategista em networking e vendas</span><em>Explorar página</em></button>
+      <button class="pg" type="button" data-show="patricia"><span class="fr"><img src="assets/paginas/patricia.webp" width="480" height="1042" alt="Página profissional de Patrícia Zach" loading="lazy" decoding="async"></span><b>Patrícia Zach</b><span class="r">Comunicação, mentorias e posicionamento</span><em>Explorar página</em></button>
+      <button class="pg" type="button" data-show="izabela"><span class="fr"><img src="assets/paginas/izabela.webp" width="480" height="1042" alt="Página profissional de Izabela Toledo" loading="lazy" decoding="async"></span><b>Izabela Toledo</b><span class="r">Empresária, comunicadora e escritora</span><em>Explorar página</em></button>
+      <button class="pg" type="button" data-show="draana"><span class="fr"><img src="assets/paginas/draanaclaudia.webp" width="480" height="1042" alt="Página profissional da Drª Ana Cláudia Gonçalves" loading="lazy" decoding="async"></span><b>Drª Ana Cláudia Gonçalves</b><span class="r">Harmonização corporal e rejuvenescimento</span><em>Explorar página</em></button>
+      <button class="pg" type="button" data-show="bruna"><span class="fr"><img src="assets/paginas/brunatomazetti.webp" width="480" height="1042" alt="Página profissional da Drª Bruna Tomazetti" loading="lazy" decoding="async"></span><b>Drª Bruna Tomazetti</b><span class="r">Psicóloga e mentora de alta performance emocional</span><em>Explorar página</em></button>
+      <button class="pg" type="button" data-show="chales"><span class="fr"><img src="assets/paginas/chalesdolagocaldasnovas.webp" width="480" height="1042" alt="Página profissional dos Chalés do Lago, em Caldas Novas" loading="lazy" decoding="async"></span><b>Chalés do Lago</b><span class="r">Hospedagem de frente para o lago, em Caldas Novas</span><em>Explorar página</em></button>
+      <button class="pg" type="button" data-show="carol"><span class="fr"><img src="assets/paginas/carolpulcineli.webp" width="480" height="1042" alt="Página profissional de Carol Pulcineli" loading="lazy" decoding="async"></span><b>Carol Pulcineli</b><span class="r">Assessoria em eventos de alto padrão</span><em>Explorar página</em></button>
     </div>
     <div class="rail-nav" id="pg-nav"><button type="button" class="p" id="pg-prev" aria-label="Páginas anteriores"></button><button type="button" class="n" id="pg-next" aria-label="Próximas páginas"></button></div>
     <div class="x-end" hidden>
