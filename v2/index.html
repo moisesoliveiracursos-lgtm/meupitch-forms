@@ -4,195 +4,298 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meu Pitch | Seu Pitch começa aqui</title>
-<meta name="description" content="Apresente quem você é, seus serviços e suas conexões em uma página profissional, exclusiva e inteligente. Ative seu Meu Pitch.">
-<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Apresente quem você é, valorize seu negócio e transforme conexões em oportunidades com uma página profissional exclusiva.">
+<meta name="theme-color" content="#F4F4F4">
 <meta name="robots" content="noindex">
-<link rel="icon" href="simbolo.png">
+<link rel="icon" href="assets/simbolo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="moises.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="assets/paginas/moises.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600;700&display=swap">
 <style>
+/* =====================================================================
+   DESIGN SYSTEM MEU PITCH (extraído do Manual de Identidade Visual 2026)
+   Cores: somente a paleta oficial e misturas entre elas.
+   Tipografia: Aeonik (títulos) e Inter Tight (textos).
+   Aeonik é fonte licenciada e não está no projeto: Schibsted Grotesk
+   entra como substituta temporária até o arquivo licenciado ser fornecido.
+   ===================================================================== */
 :root{
-  --white:#fff; --gray-50:#F5F5F7; --gray-100:#EDEDF0; --line:#E4E4E9;
-  --ink:#19171E; --ink-2:#4B4A55; --ink-3:#6B7280;
-  --brand:#7037DC; --brand-deep:#3D1978; --brand-official:#3C096C; --brand-tint:#F3EEFD;
-  --ok:#16A34A; --err:#C62828;
-  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --r:12px; --r-lg:16px;
+  --mp-offwhite:#F4F4F4;
+  --mp-black:#111111;
+  --mp-purple:#3C096C;
+  --mp-lilac:#E0AAFF;
+  --mp-neon:#C77DFF;
+  --mp-deep:#240046;
+  --mp-panel:#F0E4F6;
+  --mp-ink-2:rgba(17,17,17,.74);
+  --mp-ink-3:rgba(17,17,17,.62);
+  --mp-line:rgba(36,0,70,.16);
+  --mp-line-strong:rgba(36,0,70,.32);
+  --mp-scrim:rgba(36,0,70,.72);
+  --mp-grad:linear-gradient(135deg,#240046 0%,#3C096C 100%);
+  --mp-font-display:"Aeonik","Schibsted Grotesk","Helvetica Neue",system-ui,sans-serif;
+  --mp-font-text:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;--s20:80px;
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;
+  --ease:cubic-bezier(.2,.7,.2,1);--t:.2s;
+  --vvh:100dvh;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;font-family:var(--font);font-size:16px;line-height:1.55;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--mp-offwhite);color:var(--mp-black);font:400 16px/1.6 var(--mp-font-text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mp-purple);outline-offset:3px;border-radius:var(--r-sm)}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--s5)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* cabeçalho */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.top img{height:28px;width:auto}
-.tag{font-size:10px;line-height:1.25;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--brand-deep);background:var(--brand-tint);padding:6px 10px;border-radius:10px;text-align:right;max-width:52%}
+.display{font-family:var(--mp-font-display);font-weight:600;letter-spacing:-.022em;line-height:1.06}
+h1,h2,h3{font-family:var(--mp-font-display);font-weight:600;letter-spacing:-.02em;margin:0}
+.eyebrow{margin:0 0 var(--s3);font:600 12px/1.3 var(--mp-font-text);letter-spacing:.14em;text-transform:uppercase;color:var(--mp-purple)}
+.lead{font-size:clamp(17px,4.3vw,20px);line-height:1.55;color:var(--mp-ink-2);max-width:34em;margin:0}
+.t2{font-size:clamp(28px,6.6vw,44px);line-height:1.1;margin:0 0 var(--s4);max-width:18em;text-wrap:balance}
+.sub{margin:0 0 var(--s8);color:var(--mp-ink-2);max-width:36em}
 
-/* hero */
-.hero{display:grid;gap:24px;padding-top:8px;padding-bottom:40px;grid-template-areas:"copy" "offer" "show"}
-.hero .copy{grid-area:copy}.hero .offer{grid-area:offer}.hero .showcase{grid-area:show;min-width:0}
-h1{font-weight:700;font-size:clamp(28px,8vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 12px}
-.lede{font-size:clamp(16px,4.2vw,19px);color:var(--ink-2);margin:0;max-width:30em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:56px;padding:0 var(--s6);border:0;border-radius:var(--r-md);background:var(--mp-purple);color:var(--mp-offwhite);font:600 17px/1 var(--mp-font-display);letter-spacing:-.005em;text-decoration:none;cursor:pointer;transition:background var(--t) var(--ease),transform var(--t) var(--ease)}
+.btn:hover{background:var(--mp-deep)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.62;cursor:progress}
+.btn.block{display:flex;width:100%}
+.btn.light{background:var(--mp-offwhite);color:var(--mp-purple)}
+.btn.light:hover{background:var(--mp-lilac)}
 
-/* oferta */
-.offer{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;scroll-margin-top:12px;box-shadow:0 1px 2px rgba(25,23,30,.05),0 12px 32px -12px rgba(25,23,30,.12)}
-.offer h2{font-size:15px;font-weight:600;color:var(--ink-2);margin:0 0 6px}
-.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.price strong{font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em}
-.price span{font-size:14px;color:var(--ink-2)}
-.terms{margin:8px 0 16px;font-size:14px;color:var(--ink-2)}
-.terms b{color:var(--ink);font-weight:600}
-.field{margin-bottom:12px}
-label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
-input{display:block;width:100%;height:54px;padding:0 14px;font:500 17px var(--font);color:var(--ink);background:var(--white);border:1px solid #CFCFD6;border-radius:var(--r);transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
-input::placeholder{color:#9A9AA5}
-input:hover{border-color:#A9A9B5}
-input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(112,55,220,.2)}
-.field.bad input{border-color:var(--err)}
-.msg{display:none;margin-top:6px;font-size:13px;color:var(--err)}
-.field.bad .msg{display:block}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:var(--r);background:var(--brand);color:#fff;font:600 17px var(--font);cursor:pointer;text-decoration:none;transition:background .15s}
-.btn:hover{background:var(--brand-deep)}
-.btn[disabled]{background:#9B7BE6;cursor:wait}
-.under{margin:10px 0 0;font-size:13px;text-align:center;color:var(--ink-3)}
-.fail{display:none;margin:12px 0 0;padding:12px 14px;border-radius:var(--r);background:#FDECEC;color:#7A1C1C;font-size:14px}
+.field{margin-bottom:var(--s4)}
+.field label{display:block;margin:0 0 var(--s2);font-size:13px;font-weight:600;color:var(--mp-black)}
+.field input{display:block;width:100%;height:54px;padding:0 var(--s4);font:500 17px var(--mp-font-text);color:var(--mp-black);background:var(--mp-offwhite);border:1.5px solid var(--mp-line-strong);border-radius:var(--r-md);transition:border-color var(--t),box-shadow var(--t);-webkit-appearance:none;appearance:none}
+.field input::placeholder{color:var(--mp-ink-3)}
+.field input:hover{border-color:var(--mp-purple)}
+.field input:focus{outline:none;border-color:var(--mp-purple);box-shadow:0 0 0 4px rgba(199,125,255,.45)}
+.field.bad input{border-color:var(--mp-deep);box-shadow:0 0 0 3px rgba(36,0,70,.18)}
+.msg{display:none;align-items:flex-start;gap:var(--s2);margin-top:var(--s2);font-size:13px;font-weight:500;color:var(--mp-deep)}
+.msg::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:var(--mp-deep);color:var(--mp-offwhite);font:700 12px/18px var(--mp-font-text);text-align:center}
+.field.bad .msg{display:flex}
+.under{margin:var(--s3) 0 0;text-align:center;font-size:13px;color:var(--mp-ink-3)}
+.fail{display:none;margin:var(--s3) 0 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--mp-panel);border:1px solid var(--mp-deep);color:var(--mp-deep);font-size:14px}
 .fail.on{display:block}
-.fail a{font-weight:600;color:#7A1C1C}
-.incl{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px;color:var(--ink-2)}
-.incl li{display:flex;gap:10px}
-.incl li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;background:var(--ok);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.fail a{font-weight:600}
+.checks{list-style:none;margin:var(--s5) 0 0;padding:var(--s4) 0 0;border-top:1px solid var(--mp-line);display:grid;gap:var(--s2);font-size:14px;color:var(--mp-ink-2)}
+.checks li{display:flex;gap:var(--s3)}
+.checks li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--mp-lilac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.7 2.7L13 6.6' fill='none' stroke='%233C096C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 
-/* demonstração */
-.demo{display:flex;justify-content:center;align-items:flex-end;overflow:hidden;padding:4px 0 0;margin:8px 0 0}
-.phone{position:relative;flex:none;width:112px;aspect-ratio:1/2;padding:4px;border-radius:20px;background:#17151B;box-shadow:0 14px 30px -14px rgba(25,23,30,.5)}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:16px;background:var(--gray-100)}
-.phone.c{width:146px;z-index:2;border-radius:24px}.phone.c img{border-radius:20px}
-.phone.l{margin-right:-34px;z-index:1}.phone.r{margin-left:-34px;z-index:1}
-.demo-cap{margin:12px 0 0;text-align:center;font-size:13px;color:var(--ink-3)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:72px}
+.top img{height:28px;width:auto}
+.tag{font:600 10.5px/1.3 var(--mp-font-text);letter-spacing:.12em;text-transform:uppercase;color:var(--mp-purple);padding:var(--s2) var(--s3);border:1px solid var(--mp-line-strong);border-radius:var(--r-sm);text-align:right;max-width:52%}
 
-/* seções */
-section{padding:48px 0}
-.alt{background:var(--gray-50)}
-.eyebrow{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
-h2.t{font-size:clamp(24px,6vw,36px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 12px}
-.sub{margin:0 0 24px;color:var(--ink-2);max-width:36em}
+.hero{display:grid;gap:var(--s6);padding-top:var(--s2);padding-bottom:var(--s10);grid-template-areas:"copy" "offer" "show"}
+.hero .copy{grid-area:copy}.hero .offer{grid-area:offer}.hero .showcase{grid-area:show;min-width:0}
+h1.display{font-size:clamp(34px,9.6vw,60px);margin:0 0 var(--s4);text-wrap:balance}
+.offer{background:var(--mp-offwhite);border:1px solid var(--mp-line-strong);border-radius:var(--r-lg);padding:var(--s6) var(--s5);scroll-margin-top:var(--s3)}
+.offer .name{margin:0 0 var(--s2);font:600 13px/1.3 var(--mp-font-text);letter-spacing:.04em;color:var(--mp-purple)}
+.price{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+.price strong{font:600 44px/1 var(--mp-font-display);letter-spacing:-.03em}
+.price span{font-size:14px;color:var(--mp-ink-2)}
+.terms{margin:var(--s2) 0 var(--s5);font-size:14px;color:var(--mp-ink-2)}
+.terms b{color:var(--mp-black);font-weight:600}
 
-.bonus{display:grid;gap:14px;padding:22px;border:1px solid var(--brand);border-radius:var(--r-lg);background:var(--brand-tint)}
-.bonus h3{margin:0;font-size:20px;line-height:1.25;font-weight:700}
-.bonus p{margin:0;color:var(--ink-2);font-size:15px}
-.bonus .val{display:flex;align-items:baseline;gap:10px}
-.bonus .val s{color:var(--ink-3);font-weight:500}
-.bonus .val b{font-weight:700}
-.bonus .note{font-size:13px;color:var(--ink-3)}
-.bonus.gone{border-color:var(--line);background:var(--gray-50)}
+.demo{display:flex;justify-content:center;align-items:flex-end;overflow:hidden;padding-top:var(--s1)}
+.mini{position:relative;flex:none;width:112px;aspect-ratio:1/2;padding:4px;border:0;border-radius:22px;background:var(--mp-black);cursor:pointer;transition:transform .3s var(--ease)}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:18px;background:var(--mp-panel)}
+.mini::after{content:"";position:absolute;top:9px;left:50%;width:28%;height:6px;transform:translateX(-50%);border-radius:var(--r-pill);background:var(--mp-black)}
+.mini.c{width:148px;z-index:2;border-radius:26px}.mini.c img{border-radius:22px}
+.mini.l{margin-right:-34px;z-index:1}.mini.r{margin-left:-34px;z-index:1}
+.mini:hover{transform:translateY(-4px)}
+.cap{margin:var(--s3) 0 0;text-align:center;font-size:13px;color:var(--mp-ink-3)}
 
-.proof{display:grid;gap:0;border-top:1px solid var(--line)}
-.proof a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 2px;border-bottom:1px solid var(--line);text-decoration:none;min-height:56px}
-.proof b{display:block;font-weight:600}
-.proof span{display:block;font-size:14px;color:var(--ink-2)}
-.proof em{font-style:normal;font-size:14px;font-weight:600;color:var(--brand);white-space:nowrap}
+section.blk{padding:var(--s12) 0}
+.panel{background:var(--mp-panel)}
 
-.ben{display:grid;gap:22px}
-.ben h3{margin:0 0 4px;font-size:17px;font-weight:600}
-.ben p{margin:0;color:var(--ink-2);font-size:15px}
-.ben div{padding-left:16px;border-left:2px solid var(--brand)}
+.bonus{display:grid;gap:var(--s5);padding:var(--s6);border:1.5px solid var(--mp-purple);border-radius:var(--r-lg);background:var(--mp-offwhite)}
+.badge{display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3);border-radius:var(--r-pill);background:var(--mp-purple);color:var(--mp-offwhite);font:600 11px/1.6 var(--mp-font-text);letter-spacing:.14em;text-transform:uppercase}
+.bonus h2{font-size:clamp(24px,5.6vw,34px);line-height:1.12;margin:var(--s3) 0 0}
+.bonus .val{display:flex;align-items:baseline;gap:var(--s3);margin-bottom:var(--s2);font-size:15px}
+.bonus .val s{font:500 22px var(--mp-font-display);color:var(--mp-ink-3)}
+.bonus p{margin:0;color:var(--mp-ink-2);font-size:15px}
+.bonus .note{margin-top:var(--s3);font-size:13px;color:var(--mp-ink-3)}
+.bonus.gone{border-color:var(--mp-line-strong)}
+.bonus.gone .badge{background:var(--mp-ink-3)}
 
-.steps{display:grid;gap:20px;counter-reset:s}
-.step{display:grid;grid-template-columns:36px 1fr;gap:14px}
-.step::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:600;font-size:15px}
-.step h3{margin:0 0 2px;font-size:17px;font-weight:600}
-.step p{margin:0;color:var(--ink-2);font-size:15px}
+.rows{border-top:1px solid var(--mp-line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);width:100%;min-height:72px;padding:var(--s4) 0;background:none;border:0;border-bottom:1px solid var(--mp-line);text-align:left;cursor:pointer}
+.row b{display:block;font:600 18px/1.3 var(--mp-font-display)}
+.row span{display:block;font-size:14px;color:var(--mp-ink-2)}
+.row em{flex:none;font:600 14px var(--mp-font-text);font-style:normal;color:var(--mp-purple);padding:var(--s2) var(--s4);border-radius:var(--r-pill);box-shadow:inset 0 0 0 1.5px var(--mp-purple);transition:background var(--t),color var(--t)}
+.row:hover em{background:var(--mp-purple);color:var(--mp-offwhite)}
 
-details{border-bottom:1px solid var(--line)}
-details:first-of-type{border-top:1px solid var(--line)}
-summary{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:12px 2px;font-weight:600;cursor:pointer;list-style:none}
+.rail{display:flex;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--s5);padding:0 var(--s5) var(--s2);margin:0 calc(var(--s5) * -1);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:none;width:74%;max-width:340px;aspect-ratio:4/5;padding:0;border:0;border-radius:var(--r-lg);overflow:hidden;background:var(--mp-deep);scroll-snap-align:start;cursor:zoom-in;text-align:left}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.slide:hover img{transform:scale(1.03)}
+.slide.fit img{object-fit:contain;background:var(--mp-panel)}
+.slide .scrim{position:absolute;inset:auto 0 0 0;padding:var(--s10) var(--s4) var(--s4);background:linear-gradient(to top,rgba(36,0,70,.92),rgba(36,0,70,.55) 55%,transparent);color:var(--mp-offwhite)}
+.slide .lab{display:block;font:600 11px/1.3 var(--mp-font-text);letter-spacing:.12em;text-transform:uppercase;color:var(--mp-lilac)}
+.slide .ttl{display:block;margin-top:var(--s1);font:600 19px/1.2 var(--mp-font-display)}
+.slide .cli{display:block;margin-top:var(--s1);font-size:12.5px;color:rgba(244,244,244,.78)}
+.slide .pill{position:absolute;top:var(--s3);left:var(--s3);padding:var(--s1) var(--s3);border-radius:var(--r-pill);background:var(--mp-offwhite);color:var(--mp-purple);font:600 11px/1.5 var(--mp-font-text);letter-spacing:.06em}
+.dots{display:flex;justify-content:center;gap:var(--s2);margin-top:var(--s4)}
+.dots i{width:6px;height:6px;border-radius:var(--r-pill);background:var(--mp-line-strong);transition:width .25s var(--ease),background .25s}
+.dots i.on{width:22px;background:var(--mp-purple)}
+.rail-nav{display:none}
+.closing{margin:var(--s8) 0 var(--s2);font:600 clamp(20px,5vw,26px)/1.25 var(--mp-font-display);letter-spacing:-.015em;max-width:20em}
+.legal{margin:0;font-size:12.5px;color:var(--mp-ink-3);max-width:46em}
+
+.ben{display:grid;gap:var(--s6)}
+.ben h3{font-size:19px;margin:0 0 var(--s1)}
+.ben p{margin:0;color:var(--mp-ink-2);font-size:15px}
+.ben div{padding-left:var(--s4);border-left:2px solid var(--mp-neon)}
+.steps{display:grid;gap:var(--s6);counter-reset:s}
+.step{display:grid;grid-template-columns:40px 1fr;gap:var(--s4)}
+.step::before{counter-increment:s;content:counter(s);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--mp-purple);color:var(--mp-offwhite);font:600 16px var(--mp-font-display)}
+.step h3{font-size:19px;margin:0 0 var(--s1)}
+.step p{margin:0;color:var(--mp-ink-2);font-size:15px}
+
+details{border-bottom:1px solid var(--mp-line)}
+details:first-of-type{border-top:1px solid var(--mp-line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);min-height:60px;padding:var(--s3) 0;font:600 17px/1.35 var(--mp-font-display);cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:22px;font-weight:400;color:var(--brand);line-height:1}
-details[open] summary::after{content:"\2212"}
-details p{margin:0 0 16px;padding:0 2px;color:var(--ink-2);font-size:15px}
+summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--mp-purple);border-bottom:2px solid var(--mp-purple);transform:rotate(45deg) translateY(-2px);transition:transform var(--t) var(--ease)}
+details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+details p{margin:0 0 var(--s5);color:var(--mp-ink-2);font-size:15px;max-width:44em}
 
-.final{background:var(--brand-official);color:#fff;text-align:center}
-.final h2{margin:0 0 10px;font-size:clamp(26px,6.5vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:700}
-.final p{margin:0 auto 22px;color:#E4D8F7;max-width:30em}
-.final .btn{max-width:360px;margin:0 auto;background:#fff;color:var(--brand-official)}
-.final .btn:hover{background:var(--brand-tint)}
-.slogan{margin:28px 0 0;font-size:14px;font-weight:600;letter-spacing:.02em;color:#fff}
-footer{padding:22px 0 96px;font-size:13px;color:var(--ink-3);text-align:center}
-footer a{color:var(--ink-2)}
+.final{background:var(--mp-grad);color:var(--mp-offwhite);text-align:center}
+.final .display{font-size:clamp(30px,7vw,48px);margin:0 0 var(--s3);text-wrap:balance}
+.final p{margin:0 auto var(--s6);color:rgba(244,244,244,.82);max-width:30em}
+.final .btn{max-width:380px;margin:0 auto}
+.final .sig{margin:var(--s10) auto 0;width:min(300px,70%)}
+.final .slogan{margin:var(--s6) 0 0;font:600 15px var(--mp-font-display);letter-spacing:.01em;color:var(--mp-lilac)}
+footer{padding:var(--s8) 0 96px;text-align:center;font-size:13px;color:var(--mp-ink-3)}
+footer a{color:var(--mp-purple);font-weight:500}
+footer .sig{width:min(240px,64%);margin:0 auto var(--s4)}
 
-/* CTA fixo (mobile) */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s;visibility:hidden}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:var(--s3) var(--s4) max(var(--s3),env(safe-area-inset-bottom));background:rgba(244,244,244,.96);border-top:1px solid var(--mp-line);transform:translateY(110%);visibility:hidden;transition:transform .25s var(--ease),visibility .25s}
 .sticky.show{transform:none;visibility:visible}
 
-@media(min-width:900px){
-  .tag{font-size:11px;max-width:none;white-space:nowrap;border-radius:999px;padding:7px 12px}
-  .wrap{padding:0 32px}
-  .top{height:76px}.top img{height:32px}
-  .hero{grid-template-columns:minmax(0,1fr) 420px;grid-template-areas:"copy offer" "show offer";grid-template-rows:auto 1fr;column-gap:64px;row-gap:20px;align-items:start;padding-top:24px;padding-bottom:72px}
-  .hero .copy{padding-top:12px}
-  .offer{position:sticky;top:20px;padding:26px}
-  .demo{justify-content:center;margin-top:8px}
-  .phone{width:176px;border-radius:28px;padding:5px}.phone img{border-radius:23px}
-  .phone.c{width:224px;border-radius:32px}.phone.c img{border-radius:27px}
-  .phone.l{margin-right:-52px}.phone.r{margin-left:-52px}
-  .demo-cap{text-align:center}
-  section{padding:72px 0}
-  .ben{grid-template-columns:repeat(4,1fr);gap:28px}
-  .steps{grid-template-columns:repeat(3,1fr);gap:32px}
-  .step{grid-template-columns:1fr;gap:12px}
-  .bonus{grid-template-columns:1.2fr 1fr;align-items:center;padding:30px 34px;gap:28px}
-  .faq{max-width:760px}
-  .sticky{display:none}
-  footer{padding-bottom:40px}
+.modal{position:fixed;left:0;right:0;top:0;height:var(--vvh);z-index:100;display:none;align-items:flex-end;justify-content:center;background:var(--mp-scrim);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s var(--ease)}
+.modal.open{display:flex}.modal.in{opacity:1}
+.sheet{position:relative;width:100%;max-width:480px;max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--mp-offwhite);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:var(--s8) var(--s5) max(var(--s6),env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .3s var(--ease)}
+.modal.in .sheet{transform:none}
+.x{position:absolute;top:var(--s3);right:var(--s3);z-index:5;width:44px;height:44px;border:0;border-radius:50%;background:var(--mp-panel);cursor:pointer;display:grid;place-items:center;transition:background var(--t)}
+.x:hover{background:var(--mp-lilac)}
+.x::before,.x::after{content:"";position:absolute;width:18px;height:2px;border-radius:2px;background:var(--mp-deep)}
+.x::before{transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}
+.sheet h2{font-size:28px;line-height:1.1;margin:0 var(--s10) var(--s2) 0}
+.sheet .hint{margin:0 0 var(--s5);color:var(--mp-ink-2);font-size:15px}
+.sheet .prod{padding:var(--s4);margin:0 0 var(--s5);border:1px solid var(--mp-line-strong);border-radius:var(--r-md);background:var(--mp-panel)}
+.sheet .prod .name{margin:0;font:600 13px var(--mp-font-text);letter-spacing:.04em;color:var(--mp-purple)}
+.sheet .prod .price strong{font-size:36px}
+
+.show-modal{align-items:center}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--s4);width:100%;height:100%;padding:var(--s4) var(--s4) max(var(--s4),env(safe-area-inset-bottom))}
+.stage .x{top:var(--s3);right:var(--s3);background:var(--mp-offwhite)}
+.tabs{display:flex;gap:var(--s2);margin-top:var(--s1);padding-right:56px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:40px;padding:0 var(--s4);border:0;border-radius:var(--r-pill);background:rgba(244,244,244,.14);color:var(--mp-offwhite);font:500 14px var(--mp-font-text);cursor:pointer;transition:background var(--t),color var(--t)}
+.tabs button[aria-selected=true]{background:var(--mp-offwhite);color:var(--mp-purple);font-weight:600}
+.iphone{position:relative;flex:1 1 auto;min-height:0;width:min(100%,392px);padding:10px;border-radius:52px;background:var(--mp-black);box-shadow:0 0 0 2px var(--mp-deep),0 0 0 3.5px rgba(224,170,255,.28),0 30px 80px rgba(17,17,17,.55)}
+.iphone::before,.iphone::after{content:"";position:absolute;width:3px;background:var(--mp-black);border-radius:2px}
+.iphone::before{left:-5px;top:120px;height:56px;box-shadow:0 76px 0 var(--mp-black)}
+.iphone::after{right:-5px;top:150px;height:84px}
+.iphone .scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--mp-panel)}
+.iphone .isl{position:absolute;z-index:3;top:10px;left:50%;width:96px;height:26px;transform:translateX(-50%);border-radius:var(--r-pill);background:var(--mp-black);pointer-events:none}
+.iphone iframe{display:block;width:100%;height:100%;border:0;background:var(--mp-offwhite)}
+.loadmsg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mp-ink-3);font-size:14px;background:var(--mp-panel)}
+.stage .after{display:grid;gap:var(--s2);justify-items:center;width:100%;max-width:392px}
+.stage .after .btn{width:100%}
+.stage .alt{font-size:13px;color:rgba(244,244,244,.8)}
+.stage .alt a{color:var(--mp-lilac);font-weight:600}
+
+.lb{align-items:center}
+.lbbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--s3);width:100%;height:100%;padding:var(--s4)}
+.lbbox .x{background:var(--mp-offwhite)}
+.lbimg{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;width:100%}
+.lbimg img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:var(--r-md)}
+.lbcap{color:var(--mp-offwhite);text-align:center;max-width:36em}
+.lbcap .lab{display:block;font:600 11px var(--mp-font-text);letter-spacing:.12em;text-transform:uppercase;color:var(--mp-lilac)}
+.lbcap .ttl{display:block;font:600 20px var(--mp-font-display);margin-top:var(--s1)}
+.lbnav{display:flex;gap:var(--s3)}
+.lbnav button{width:48px;height:48px;border:0;border-radius:50%;background:var(--mp-offwhite);cursor:pointer;position:relative}
+.lbnav button::before{content:"";position:absolute;top:50%;left:50%;width:10px;height:10px;border-left:2px solid var(--mp-deep);border-bottom:2px solid var(--mp-deep);transform:translate(-30%,-50%) rotate(45deg)}
+.lbnav button.n::before{transform:translate(-70%,-50%) rotate(-135deg)}
+
+@media(min-width:640px){
+  .modal{align-items:center}
+  .sheet{border-radius:var(--r-lg);padding:var(--s10) var(--s8) var(--s8);max-height:92%}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:639px){
+  .iphone{width:100%;padding:0;border-radius:0;background:transparent;box-shadow:none}
+  .iphone::before,.iphone::after,.iphone .isl{display:none}
+  .iphone .scr{border-radius:var(--r-lg)}
+  .show-modal .stage{padding:var(--s3) var(--s3) max(var(--s3),env(safe-area-inset-bottom));gap:var(--s3)}
+}
+@media(min-width:900px){
+  .wrap{padding:0 var(--s8)}
+  .top{height:84px}.top img{height:32px}
+  .tag{font-size:11px;max-width:none;white-space:nowrap}
+  .hero{grid-template-columns:minmax(0,1fr) 440px;grid-template-areas:"copy offer" "show offer";grid-template-rows:auto 1fr;column-gap:var(--s16);row-gap:var(--s5);align-items:start;padding-top:var(--s6);padding-bottom:var(--s20)}
+  .hero .copy{padding-top:var(--s3)}
+  .offer{position:sticky;top:var(--s5);padding:var(--s8)}
+  .demo{justify-content:center;margin-top:var(--s2)}
+  .mini{width:176px;border-radius:30px;padding:5px}.mini img{border-radius:25px}
+  .mini.c{width:228px;border-radius:34px}.mini.c img{border-radius:29px}
+  .mini.l{margin-right:-52px}.mini.r{margin-left:-52px}
+  section.blk{padding:var(--s20) 0}
+  .ben{grid-template-columns:repeat(4,1fr);gap:var(--s8)}
+  .steps{grid-template-columns:repeat(3,1fr);gap:var(--s8)}
+  .step{grid-template-columns:1fr;gap:var(--s4)}
+  .bonus{grid-template-columns:1.1fr 1fr;align-items:center;padding:var(--s10) var(--s12);gap:var(--s12)}
+  .rail{margin:0;padding:0 0 var(--s2);scroll-padding-inline:0}
+  .slide{width:300px}
+  .rail-nav{display:flex;gap:var(--s2);margin-top:var(--s5)}
+  .rail-nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--mp-purple);cursor:pointer;position:relative;transition:background var(--t)}
+  .rail-nav button:hover{background:var(--mp-deep)}
+  .rail-nav button::before{content:"";position:absolute;top:50%;left:50%;width:10px;height:10px;border-left:2px solid var(--mp-offwhite);border-bottom:2px solid var(--mp-offwhite);transform:translate(-30%,-50%) rotate(45deg)}
+  .rail-nav button.n::before{transform:translate(-70%,-50%) rotate(-135deg)}
+  .dots{justify-content:flex-start}
+  .faq{max-width:800px}
+  .sticky{display:none}
+  footer{padding-bottom:var(--s10)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <header class="wrap top">
-  <img src="logo.png" width="143" height="28" alt="Meu Pitch">
+  <img src="assets/logo-lateral.webp" width="143" height="28" alt="Meu Pitch">
   <span class="tag">Condição exclusiva deste evento</span>
 </header>
 
 <main>
 <div class="wrap hero">
   <div class="copy">
-    <h1>Sua imagem profissional merece ir além de um cartão de visitas.</h1>
-    <p class="lede">Apresente quem você é, seus serviços e suas conexões em uma página profissional, exclusiva e inteligente.</p>
-
+    <h1 class="display">Sua imagem profissional em um novo nível.</h1>
+    <p class="lead">Apresente quem você é, valorize seu negócio e transforme conexões em oportunidades com uma página profissional exclusiva.</p>
   </div>
 
-  <section class="offer" id="oferta" aria-labelledby="oferta-t" style="padding:20px">
-    <h2 id="oferta-t">Ative seu Meu Pitch hoje</h2>
+  <section class="offer" id="oferta" aria-labelledby="oferta-t">
+    <h2 class="vh" id="oferta-t">Ative seu Pitch</h2>
+    <p class="name">Meu Pitch | Versão Básica</p>
     <div class="price"><strong>R$ 49,90</strong><span>primeira cobrança</span></div>
-    <p class="terms">Ativação inclusa. <b>Depois, apenas R$ 9,90 por mês.</b></p>
-
-    <form id="f" novalidate>
-      <div class="field" id="fn">
-        <label for="nome">Nome</label>
-        <input id="nome" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Seu nome completo" aria-describedby="nome-e">
-        <div class="msg" id="nome-e" role="alert">Informe seu nome e sobrenome.</div>
-      </div>
-      <div class="field" id="fw">
-        <label for="whats">WhatsApp</label>
-        <input id="whats" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="go" placeholder="(00) 00000-0000" aria-describedby="whats-e">
-        <div class="msg" id="whats-e" role="alert">Informe um WhatsApp válido com DDD.</div>
-      </div>
-      <button class="btn" id="btn" type="submit">Quero ativar meu Pitch</button>
-      <p class="under" id="under">Você será direcionado ao pagamento seguro.</p>
-      <div class="fail" id="fail" role="alert" aria-live="assertive"></div>
+    <p class="terms">Ativação inclusa. <b>Depois, apenas R$ 9,90/mês.</b></p>
+    <form id="f-inline" novalidate data-form="inline">
+      <div class="field"><label for="i-nome">Nome completo</label>
+        <input id="i-nome" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Seu nome completo" aria-describedby="i-nome-e">
+        <div class="msg" id="i-nome-e" role="alert">Informe seu nome e sobrenome.</div></div>
+      <div class="field"><label for="i-whats">WhatsApp</label>
+        <input id="i-whats" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="go" placeholder="(00) 00000-0000" aria-describedby="i-whats-e">
+        <div class="msg" id="i-whats-e" role="alert">Informe um WhatsApp válido com DDD.</div></div>
+      <button class="btn block" type="submit" data-label>Quero ativar meu Pitch</button>
+      <p class="under" data-under>Você será direcionado ao pagamento seguro.</p>
+      <div class="fail" role="alert" aria-live="assertive" data-fail></div>
     </form>
-
-    <ul class="incl">
+    <ul class="checks">
       <li>Página profissional com apresentação, contatos e WhatsApp</li>
       <li>Link exclusivo para compartilhar</li>
       <li>Pix ou cartão. Cancele quando quiser.</li>
@@ -200,48 +303,75 @@ footer a{color:var(--ink-2)}
   </section>
 
   <div class="showcase">
-    <div class="demo" aria-label="Exemplos reais de páginas Meu Pitch">
-      <div class="phone l"><img src="patricia.webp" width="480" height="960" alt="Página Meu Pitch de Patrícia Zach, comunicação e posicionamento" loading="lazy" decoding="async"></div>
-      <div class="phone c"><img src="moises.webp" width="480" height="960" alt="Página Meu Pitch de Moisés Oliveira, estratégia em networking e vendas" fetchpriority="high" decoding="async"></div>
-      <div class="phone r"><img src="izabela.webp" width="480" height="960" alt="Página Meu Pitch de Izabela Toledo, empresária e comunicadora" loading="lazy" decoding="async"></div>
+    <div class="demo" aria-label="Exemplos reais de páginas profissionais">
+      <button class="mini l" type="button" data-show="patricia" aria-label="Abrir a página de Patrícia Zach"><img src="assets/paginas/patricia.webp" width="480" height="960" alt="" loading="lazy" decoding="async"></button>
+      <button class="mini c" type="button" data-show="moises" aria-label="Abrir a página de Moisés Oliveira"><img src="assets/paginas/moises.webp" width="480" height="960" alt="" fetchpriority="high" decoding="async"></button>
+      <button class="mini r" type="button" data-show="izabela" aria-label="Abrir a página de Izabela Toledo"><img src="assets/paginas/izabela.webp" width="480" height="960" alt="" loading="lazy" decoding="async"></button>
     </div>
-    <p class="demo-cap">Páginas reais criadas no Meu Pitch.</p>
+    <p class="cap">Toque em uma página para explorar.</p>
   </div>
 </div>
 
-<section class="alt" id="bonus-sec" aria-labelledby="bonus-t">
+<section class="blk panel" id="bonus-sec" aria-labelledby="bonus-t">
   <div class="wrap">
     <div class="bonus" id="bonus">
       <div>
-        <p class="eyebrow" style="margin-bottom:6px">Bônus exclusivo deste evento</p>
-        <h3 id="bonus-t">Upgrade para a Página Completa do Meu Pitch</h3>
+        <span class="badge">Cortesia</span>
+        <h2 id="bonus-t">Bônus exclusivo deste evento: upgrade para a Página Completa.</h2>
       </div>
-      <div style="display:grid;gap:10px">
+      <div>
         <div class="val"><span>Valor:</span><s>R$ 997,00</s></div>
         <p id="bonus-txt">A primeira pessoa que concluir o pagamento neste evento receberá o upgrade para a versão completa como cortesia.</p>
-        <p class="note">Considera-se pagamento concluído quando aprovado.</p>
+        <p class="note" id="bonus-note">Considera-se pagamento concluído quando aprovado.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section aria-labelledby="prova-t">
+<section class="blk" id="paginas" aria-labelledby="pag-t">
   <div class="wrap">
     <p class="eyebrow">Páginas reais</p>
-    <h2 class="t" id="prova-t">Profissionais que já transformaram a maneira de se apresentar.</h2>
-    <p class="sub">Veja ao vivo como cada página é apresentada a quem recebe o link.</p>
-    <div class="proof">
-      <a href="https://enovia.bio/moisesoliveira" target="_blank" rel="noopener"><div><b>Moisés Oliveira</b><span>Estrategista em networking e vendas</span></div><em>Ver página</em></a>
-      <a href="https://enovia.bio/patriciazach" target="_blank" rel="noopener"><div><b>Patrícia Zach</b><span>Comunicação, mentorias e posicionamento</span></div><em>Ver página</em></a>
-      <a href="https://enovia.bio/izabelatoledo" target="_blank" rel="noopener"><div><b>Izabela Toledo</b><span>Empresária, comunicadora e escritora</span></div><em>Ver página</em></a>
+    <h2 class="t2" id="pag-t">Profissionais que já transformaram a maneira de se apresentar.</h2>
+    <p class="sub">Explore cada página como quem recebe o link: role, toque e navegue sem sair desta tela.</p>
+    <div class="rows">
+      <button class="row" type="button" data-show="moises"><div><b>Moisés Oliveira</b><span>Estrategista em networking e vendas</span></div><em>Ver página</em></button>
+      <button class="row" type="button" data-show="patricia"><div><b>Patrícia Zach</b><span>Comunicação, mentorias e posicionamento</span></div><em>Ver página</em></button>
+      <button class="row" type="button" data-show="izabela"><div><b>Izabela Toledo</b><span>Empresária, comunicadora e escritora</span></div><em>Ver página</em></button>
     </div>
   </div>
 </section>
 
-<section class="alt" aria-labelledby="ben-t">
+<section class="blk panel" id="pratica" aria-labelledby="pra-t">
   <div class="wrap">
-    <h2 class="t" id="ben-t" style="max-width:20em">Mais do que compartilhar seu contato. Compartilhe seu valor.</h2>
-    <div class="ben" style="margin-top:28px">
+    <p class="eyebrow">Meu Pitch na prática</p>
+    <h2 class="t2" id="pra-t">Uma página. Infinitas possibilidades.</h2>
+    <p class="sub">Conheça como nossos clientes conectam suas marcas ao mundo digital em diferentes situações.</p>
+
+    <div class="rail" id="rail" tabindex="0" aria-label="Aplicações reais de clientes">
+      <button class="slide" type="button"><img src="assets/case01-veiculo-lateral.webp" width="900" height="1600" alt="Lateral de uma picape adesivada com a marca Luana Mateus Catering e Buffet" loading="lazy" decoding="async" style="object-position:50% 60%">
+        <span class="scrim"><span class="lab">Case 01 | Veículos personalizados</span><span class="ttl">Sua marca por onde você passa.</span><span class="cli">Luana Mateus | Catering e Buffet</span></span></button>
+      <button class="slide" type="button"><img src="assets/case01-veiculo-traseira.webp" width="900" height="1600" alt="Traseira da picape adesivada com o QR Code do Meu Pitch" loading="lazy" decoding="async" style="object-position:50% 42%">
+        <span class="scrim"><span class="lab">Case 01 | Veículos personalizados</span><span class="ttl">O QR Code onde todos veem.</span><span class="cli">Luana Mateus | Catering e Buffet</span></span></button>
+      <button class="slide fit" type="button"><img src="assets/case01-previa-projeto.webp" width="1000" height="729" alt="Prévia do projeto visual do veículo, em três perspectivas" loading="lazy" decoding="async">
+        <span class="pill">Prévia do projeto</span>
+        <span class="scrim"><span class="lab">Case 01 | Veículos personalizados</span><span class="ttl">Do projeto à rua.</span><span class="cli">Luana Mateus | Catering e Buffet</span></span></button>
+      <button class="slide" type="button"><img src="assets/case02-acrilico-qrcode.webp" width="900" height="1600" alt="Materiais personalizados em acrílico dourado com a marca e o QR Code" loading="lazy" decoding="async" style="object-position:50% 55%">
+        <span class="scrim"><span class="lab">Case 02 | Materiais personalizados</span><span class="ttl">Conexões em cada detalhe.</span><span class="cli">Luana Mateus | Catering e Buffet</span></span></button>
+      <button class="slide" type="button"><img src="assets/case03-painel-laboratorio-santa-barbara.webp" width="513" height="1050" alt="Painel personalizado do Laboratório Santa Bárbara com QR Code" loading="lazy" decoding="async" style="object-position:50% 70%">
+        <span class="scrim"><span class="lab">Case 03 | Eventos e espaços físicos</span><span class="ttl">Do presencial ao digital.</span><span class="cli">Laboratório Santa Bárbara</span></span></button>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="rail-nav"><button type="button" class="p" id="prev" aria-label="Anterior"></button><button type="button" class="n" id="next" aria-label="Próxima"></button></div>
+
+    <p class="closing">Onde sua marca estiver, seu Pitch também pode estar.</p>
+    <p class="legal">Aplicações reais de clientes. Os materiais físicos apresentados não estão inclusos na contratação da página profissional, salvo condição comercial expressa.</p>
+  </div>
+</section>
+
+<section class="blk" aria-labelledby="ben-t">
+  <div class="wrap">
+    <h2 class="t2" id="ben-t">Mais do que compartilhar seu contato. Compartilhe seu valor.</h2>
+    <div class="ben" style="margin-top:var(--s8)">
       <div><h3>Posicionamento profissional</h3><p>Uma apresentação à altura do seu negócio.</p></div>
       <div><h3>Conexões inteligentes</h3><p>Compartilhe sua apresentação com um único link.</p></div>
       <div><h3>Praticidade</h3><p>Suas informações acessíveis diretamente pelo celular.</p></div>
@@ -250,168 +380,293 @@ footer a{color:var(--ink-2)}
   </div>
 </section>
 
-<section aria-labelledby="como-t">
+<section class="blk panel" aria-labelledby="como-t">
   <div class="wrap">
-    <h2 class="t" id="como-t">Sua página profissional em três passos.</h2>
-    <div class="steps" style="margin-top:28px">
-      <div class="step"><div><h3>Ative seu Meu Pitch</h3><p>Preencha seus dados e conclua o pagamento.</p></div></div>
-      <div class="step"><div><h3>Personalize sua página</h3><p>Nossa equipe orientará você sobre o envio das informações necessárias.</p></div></div>
+    <h2 class="t2" id="como-t">Seu Pitch em três passos.</h2>
+    <div class="steps" style="margin-top:var(--s8)">
+      <div class="step"><div><h3>Ative seu Pitch</h3><p>Preencha seus dados e conclua o pagamento.</p></div></div>
+      <div class="step"><div><h3>Personalize seu Pitch</h3><p>Nossa equipe orientará você sobre o envio das informações necessárias.</p></div></div>
       <div class="step"><div><h3>Compartilhe seu Pitch</h3><p>Receba seu link exclusivo e apresente seu negócio de maneira profissional.</p></div></div>
     </div>
   </div>
 </section>
 
-<section class="alt" aria-labelledby="faq-t">
+<section class="blk" aria-labelledby="faq-t">
   <div class="wrap faq">
-    <h2 class="t" id="faq-t" style="margin-bottom:24px">Perguntas frequentes</h2>
-    <details><summary>O que é o Meu Pitch?</summary><p>É uma solução de posicionamento profissional: uma página exclusiva e inteligente que reúne sua apresentação, seus contatos, seu WhatsApp e suas redes sociais em um único link.</p></details>
-    <details><summary>O que está incluído na contratação?</summary><p>Sua página profissional Meu Pitch com link exclusivo, apresentação, contatos e WhatsApp. Os detalhes da personalização são alinhados com a nossa equipe após a contratação.</p></details>
-    <details><summary>Preciso instalar algum aplicativo?</summary><p>Não. Sua página abre no navegador do celular de quem recebe o seu link.</p></details>
-    <details><summary>Como funciona a personalização?</summary><p>Depois que o pagamento é concluído, nossa equipe orienta você sobre o envio das informações necessárias para montar a sua página.</p></details>
-    <details><summary>Posso atualizar minhas informações?</summary><p>Sim. Suas informações podem ser atualizadas e a alteração vale para o seu link.</p></details>
+    <h2 class="t2" id="faq-t">Perguntas frequentes</h2>
+    <div style="margin-top:var(--s8)">
+    <details><summary>O que é o Meu Pitch?</summary><p>É uma solução de posicionamento profissional. Com ela, você tem uma página exclusiva e inteligente que reúne sua apresentação, seus contatos, seu WhatsApp e suas redes sociais em um único link.</p></details>
+    <details><summary>O que está incluso na Versão Básica?</summary><p>Uma página profissional com apresentação, contatos e WhatsApp, além de um link exclusivo para compartilhar. Os detalhes da personalização são alinhados com a nossa equipe após a contratação.</p></details>
+    <details><summary>Qual é a diferença entre a Versão Básica e a Página Completa?</summary><p>A Página Completa é a versão ampliada do Pitch, avaliada em R$ 997,00. Neste evento, ela é oferecida como cortesia à primeira pessoa que concluir o pagamento. Os recursos de cada versão são apresentados pela nossa equipe no atendimento.</p></details>
+    <details><summary>Como funciona a personalização?</summary><p>Depois que o pagamento é concluído, nossa equipe orienta você sobre o envio das informações necessárias para montar o seu Pitch.</p></details>
+    <details><summary>Qual é o prazo de entrega?</summary><p>O prazo é informado pela nossa equipe durante o atendimento, após a contratação.</p></details>
+    <details><summary>Como funciona o QR Code?</summary><p>O QR Code leva quem o escaneia diretamente ao seu Pitch. Você pode usá-lo onde sua marca estiver, como nos exemplos de clientes desta página. A nossa equipe informa como ele é disponibilizado em cada versão.</p></details>
     <details><summary>Como funciona a mensalidade?</summary><p>A primeira cobrança é de R$ 49,90, com a ativação inclusa. Depois, a mensalidade é de R$ 9,90.</p></details>
     <details><summary>Como funciona o cancelamento?</summary><p>Você pode cancelar a assinatura quando quiser, pela área do assinante do ambiente de pagamento.</p></details>
+    <details><summary>Os materiais físicos estão inclusos?</summary><p>Não. Os materiais físicos apresentados em Meu Pitch na prática não estão inclusos na contratação da página profissional, salvo condição comercial expressa.</p></details>
+    </div>
   </div>
 </section>
 
-<section class="final" aria-labelledby="final-t">
+<section class="blk final" aria-labelledby="final-t">
   <div class="wrap">
-    <h2 id="final-t">Transforme conexões em oportunidades.</h2>
+    <h2 class="display" id="final-t">Transforme conexões em oportunidades.</h2>
     <p>Tenha uma apresentação profissional à altura do seu negócio.</p>
-    <a class="btn" href="#oferta" data-cta>Quero ativar meu Pitch</a>
+    <button class="btn light block" type="button" data-cta>Quero ativar meu Pitch</button>
     <p class="slogan">Seu Pitch começa aqui.</p>
+    <img class="sig" src="assets/logo-negativo.webp" width="1074" height="260" alt="Meu Pitch. Aproximando pessoas, gerando negócios!" loading="lazy">
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">Meu Pitch. Dúvidas? <a href="https://wa.me/5562995099289" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</div>
+  <div class="wrap">
+    <img class="sig" src="assets/logo-assinatura.webp" width="1266" height="294" alt="Meu Pitch. Aproximando pessoas, gerando negócios!" loading="lazy">
+    <div>Dúvidas? <a href="https://wa.me/5562995099289" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a><span id="priv"></span></div>
+  </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" href="#oferta" data-cta>Quero ativar meu Pitch</a></div>
+<div class="sticky" id="sticky"><button class="btn block" type="button" data-cta>Quero ativar meu Pitch</button></div>
+
+<div class="modal" id="m-form" role="dialog" aria-modal="true" aria-labelledby="mf-t" hidden>
+  <div class="sheet">
+    <button class="x" type="button" data-close aria-label="Fechar"></button>
+    <h2 class="display" id="mf-t">Seu Pitch começa aqui.</h2>
+    <p class="hint">Dê o próximo passo no seu posicionamento profissional.</p>
+    <div class="prod">
+      <p class="name">Meu Pitch | Versão Básica</p>
+      <div class="price"><strong>R$ 49,90</strong><span>primeira cobrança</span></div>
+      <p class="terms" style="margin-bottom:0">Ativação inclusa. <b>Depois, apenas R$ 9,90/mês.</b></p>
+    </div>
+    <form id="f-popup" novalidate data-form="popup">
+      <div class="field"><label for="p-nome">Nome completo</label>
+        <input id="p-nome" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Seu nome completo" aria-describedby="p-nome-e">
+        <div class="msg" id="p-nome-e" role="alert">Informe seu nome e sobrenome.</div></div>
+      <div class="field"><label for="p-whats">WhatsApp</label>
+        <input id="p-whats" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="go" placeholder="(00) 00000-0000" aria-describedby="p-whats-e">
+        <div class="msg" id="p-whats-e" role="alert">Informe um WhatsApp válido com DDD.</div></div>
+      <button class="btn block" type="submit" data-label>Quero ativar meu Pitch</button>
+      <p class="under" data-under>Você será direcionado ao pagamento seguro.</p>
+      <div class="fail" role="alert" aria-live="assertive" data-fail></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal show-modal" id="m-show" role="dialog" aria-modal="true" aria-labelledby="ms-t" hidden>
+  <div class="stage">
+    <button class="x" type="button" data-close aria-label="Fechar demonstração"></button>
+    <h2 class="vh" id="ms-t">Demonstração de página profissional</h2>
+    <div class="tabs" role="tablist" aria-label="Páginas de exemplo" id="tabs">
+      <button type="button" role="tab" data-tab="moises">Moisés Oliveira</button>
+      <button type="button" role="tab" data-tab="patricia">Patrícia Zach</button>
+      <button type="button" role="tab" data-tab="izabela">Izabela Toledo</button>
+    </div>
+    <div class="iphone"><div class="scr"><span class="isl"></span><div class="loadmsg" id="loadmsg">Carregando página...</div><iframe id="frame" title="Página profissional de exemplo" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe></div></div>
+    <div class="after">
+      <button class="btn light block" type="button" id="show-cta">Quero uma página assim</button>
+      <span class="alt">A página não carrega? <a id="alt-link" href="#" target="_blank" rel="noopener">Abrir em nova aba</a></span>
+    </div>
+  </div>
+</div>
+
+<div class="modal lb" id="m-lb" role="dialog" aria-modal="true" aria-label="Fotografia ampliada" hidden>
+  <div class="lbbox">
+    <button class="x" type="button" data-close aria-label="Fechar fotografia"></button>
+    <div class="lbimg"><img id="lb-img" alt=""></div>
+    <div class="lbcap"><span class="lab" id="lb-lab"></span><span class="ttl" id="lb-ttl"></span></div>
+    <div class="lbnav"><button type="button" class="p" id="lb-prev" aria-label="Foto anterior"></button><button type="button" class="n" id="lb-next" aria-label="Próxima foto"></button></div>
+  </div>
+</div>
 
 <script>
 "use strict";
-/* ===== CONFIGURAÇÃO ===== */
+/* ============ CONFIGURAÇÃO (edite por evento ou teste A/B) ============ */
 const CFG = {
   SHEETS_URL: "https://script.google.com/macros/s/AKfycbwbRkl_WBm4lkCaOu1yGQWHQIGe_ZRbKiXF2S6GZDHhrgrYJ-yzD95cq57oFTCFf1Xdbg/exec",
   CHECKOUT_URL: "https://pay.cakto.com.br/38xopxr",
   TIMEOUT_MS: 7000,
-  GTM_ID: ""            // ex.: "GTM-XXXXXXX". Vazio = sem analytics externo (eventos ficam no dataLayer)
+  POPUP_AUTO_MS: 15000,        // abertura automática do formulário (tempo de navegação ativa). 0 desliga
+  PRIVACY_URL: "",             // preencha com o link real da política de privacidade
+  TERMS_URL: "",               // preencha com o link real das condições comerciais
+  GTM_ID: ""                   // ex.: "GTM-XXXXXXX"
 };
-/* ======================== */
+const PAGES = {
+  moises:  { name: "Moisés Oliveira", url: "https://enovia.bio/moisesoliveira" },
+  patricia:{ name: "Patrícia Zach",   url: "https://enovia.bio/patriciazach" },
+  izabela: { name: "Izabela Toledo",  url: "https://enovia.bio/izabelatoledo" }
+};
+/* ====================================================================== */
 
 const $ = id => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
+if (qs.get("popup_ms") !== null && /^\d+$/.test(qs.get("popup_ms"))) CFG.POPUP_AUTO_MS = +qs.get("popup_ms");
 
-/* analytics sem dados pessoais */
 window.dataLayer = window.dataLayer || [];
 const track = (event, p) => window.dataLayer.push(Object.assign({ event }, p || {}));
-if (CFG.GTM_ID) {
-  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-  const s = document.createElement("script"); s.async = true;
-  s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(CFG.GTM_ID);
-  document.head.appendChild(s);
-}
-const sid = (() => { try { let v = sessionStorage.getItem("mp_sid"); if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); sessionStorage.setItem("mp_sid", v); } return v; } catch (e) { return "na"; } })();
+if (CFG.GTM_ID) { window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" }); const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(CFG.GTM_ID); document.head.appendChild(s); }
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+const sid = (() => { try { let v = sessionStorage.getItem("mp_sid"); if (!v) { v = uid(); sessionStorage.setItem("mp_sid", v); } return v; } catch (e) { return "na"; } })();
 const evento = qs.get("evento") || qs.get("origem") || qs.get("utm_campaign") || "";
 track("page_view", { evento });
+const once = (() => { const d = {}; return (k, fn) => { if (!d[k]) { d[k] = 1; fn(); } }; })();
 
-/* bônus: lê bonus.json (editável sem mexer no código) */
+(() => { const parts = []; if (CFG.PRIVACY_URL) parts.push(` &middot; <a href="${CFG.PRIVACY_URL}" target="_blank" rel="noopener">Política de privacidade</a>`); if (CFG.TERMS_URL) parts.push(` &middot; <a href="${CFG.TERMS_URL}" target="_blank" rel="noopener">Condições comerciais</a>`); $("priv").innerHTML = parts.join(""); })();
+
 fetch("bonus.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
   if (j && j.ativo === false) {
     $("bonus").classList.add("gone");
     $("bonus-txt").textContent = "O upgrade deste evento já foi conquistado. A oferta do Meu Pitch continua disponível nas condições acima.";
-    document.querySelector("#bonus .note").hidden = true;
+    $("bonus-note").hidden = true;
     document.querySelector("#bonus .val s").style.textDecoration = "none";
+    document.querySelector("#bonus .badge").textContent = "Cortesia já conquistada";
   }
 }).catch(() => {});
 
-/* máscara */
-$("whats").addEventListener("input", e => {
-  let d = e.target.value.replace(/\D/g, "").slice(0, 11);
-  if (d.length > 6) d = `(${d.slice(0,2)}) ${d.slice(2, d.length > 10 ? 7 : 6)}-${d.slice(d.length > 10 ? 7 : 6)}`;
-  else if (d.length > 2) d = `(${d.slice(0,2)}) ${d.slice(2)}`;
-  else if (d.length) d = `(${d}`;
-  e.target.value = d;
+/* GERENCIADOR ÚNICO DE MODAIS */
+const Modal = (() => {
+  let current = null, opener = null, savedY = 0;
+  const sel = 'a[href],button:not([disabled]),input:not([disabled]),iframe,[tabindex]:not([tabindex="-1"])';
+  function lock() { savedY = window.scrollY; document.body.style.cssText = `position:fixed;top:-${savedY}px;left:0;right:0;width:100%`; }
+  function unlock() { document.body.style.cssText = ""; document.documentElement.style.scrollBehavior = "auto"; window.scrollTo(0, savedY); document.documentElement.style.scrollBehavior = ""; }
+  function open(id, onOpen) {
+    if (current) close(true);
+    else opener = document.activeElement;
+    const el = $(id);
+    if (!document.body.style.position) lock();
+    el.hidden = false; el.classList.add("open"); requestAnimationFrame(() => el.classList.add("in"));
+    current = { id, el, onClose: null }; document.body.dispatchEvent(new CustomEvent("modalchange"));
+    if (onOpen) onOpen(current);
+    setTimeout(() => { const f = el.querySelector("input,[data-close]"); if (f && !el.contains(document.activeElement)) f.focus({ preventScroll: true }); }, 60);
+    return current;
+  }
+  function close(silent) {
+    if (!current) return; const c = current; current = null;
+    c.el.classList.remove("in"); c.el.classList.remove("open"); c.el.hidden = true;
+    if (c.onClose) c.onClose();
+    if (!silent) { unlock(); if (opener && opener.focus) try { opener.focus({ preventScroll: true }); } catch (e) {} }
+    document.body.dispatchEvent(new CustomEvent("modalchange"));
+  }
+  document.addEventListener("keydown", e => {
+    if (!current) return;
+    if (e.key === "Escape") { e.preventDefault(); if (!document.body.classList.contains("busy")) close(); }
+    if (e.key === "Tab") { const f = [...current.el.querySelectorAll(sel)].filter(n => n.offsetParent !== null || n === document.activeElement); if (!f.length) return; const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  document.querySelectorAll(".modal").forEach(m => {
+    m.addEventListener("mousedown", e => { if (e.target === m && !document.body.classList.contains("busy")) close(); });
+    m.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => close()));
+  });
+  if (window.visualViewport) { const sync = () => { const v = visualViewport; document.documentElement.style.setProperty("--vvh", v.height + "px"); document.querySelectorAll(".modal").forEach(m => m.style.top = v.offsetTop + "px"); }; visualViewport.addEventListener("resize", sync); visualViewport.addEventListener("scroll", sync); sync(); }
+  return { open, close, get current() { return current; } };
+})();
+
+/* FORMULÁRIOS (inline e pop-up compartilham a mesma lógica) */
+const mask = e => { let d = e.target.value.replace(/\D/g, "").slice(0, 11); if (d.length > 6) d = `(${d.slice(0,2)}) ${d.slice(2, d.length > 10 ? 7 : 6)}-${d.slice(d.length > 10 ? 7 : 6)}`; else if (d.length > 2) d = `(${d.slice(0,2)}) ${d.slice(2)}`; else if (d.length) d = `(${d}`; e.target.value = d; };
+let busy = false, manualOpened = false;
+const forms = [...document.querySelectorAll("form[data-form]")];
+function checkoutUrl(nome, tel) { const u = new URL(CFG.CHECKOUT_URL); u.searchParams.set("name", nome); u.searchParams.set("phone", tel);
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src"].forEach(k => qs.get(k) && u.searchParams.set(k, qs.get(k))); return u.toString(); }
+function sendLead(lead) { const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), CFG.TIMEOUT_MS);
+  return fetch(CFG.SHEETS_URL, { method: "POST", mode: "no-cors", signal: ctl.signal, keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) }).finally(() => clearTimeout(t)); }
+function setBusy(on) { busy = on; document.body.classList.toggle("busy", on); forms.forEach(f => { const b = f.querySelector("[data-label]"); b.disabled = on; b.textContent = on ? "Redirecionando para o pagamento..." : "Quero ativar meu Pitch"; f.querySelector("[data-under]").textContent = on ? "" : "Você será direcionado ao pagamento seguro."; }); }
+
+forms.forEach(form => {
+  const kind = form.dataset.form, nome = form.querySelector('input[name=name]'), tel = form.querySelector('input[name=tel]');
+  tel.addEventListener("input", mask);
+  [nome, tel].forEach(i => i.addEventListener("focus", () => once("fs_" + kind, () => track("form_start", { evento, form: kind }))));
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); if (busy) return;
+    const n = nome.value.trim().replace(/\s+/g, " "), digits = tel.value.replace(/\D/g, "");
+    const okN = n.split(" ").filter(Boolean).length >= 2 && n.length >= 5, okW = (digits.length === 11 && digits[2] === "9") || digits.length === 10;
+    nome.closest(".field").classList.toggle("bad", !okN); tel.closest(".field").classList.toggle("bad", !okW);
+    const fail = form.querySelector("[data-fail]"); fail.classList.remove("on");
+    if (!okN || !okW) { track("form_error", { campo: !okN ? "nome" : "whatsapp", form: kind }); (!okN ? nome : tel).focus(); return; }
+    setBusy(true);
+    const phone = "55" + digits, url = checkoutUrl(n, phone);
+    const lead = { lead_id: uid(), session_id: sid, data: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }), timestamp: new Date().toISOString(),
+      nome: n, whatsapp: phone, evento, origem: qs.get("origem") || qs.get("utm_source") || "qrcode", utm_source: qs.get("utm_source") || "", utm_medium: qs.get("utm_medium") || "", utm_campaign: qs.get("utm_campaign") || "",
+      status: "lead_capturado", versao: "v2.1", formulario: kind };
+    track("form_submit", { evento, form: kind });
+    let dup = false; try { const last = JSON.parse(sessionStorage.getItem("mp_last") || "null"); if (last && last.p === phone && Date.now() - last.t < 60000) dup = true; } catch (x) {}
+    try {
+      if (!dup) { await sendLead(lead); try { sessionStorage.setItem("mp_last", JSON.stringify({ p: phone, t: Date.now() })); } catch (x) {} }
+      track("begin_checkout", { evento, form: kind }); location.href = url;
+    } catch (err) {
+      setBusy(false); track("form_error", { campo: "envio", form: kind });
+      fail.innerHTML = 'Não conseguimos registrar seus dados agora. Verifique sua conexão e tente novamente. Se preferir, <a href="' + url.replace(/"/g, "&quot;") + '">siga para o pagamento</a>.'; fail.classList.add("on");
+    }
+  });
 });
 
-/* eventos de formulário */
-let started = false;
-["nome", "whats"].forEach(id => $(id).addEventListener("focus", () => { if (!started) { started = true; track("form_start", { evento }); } }));
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { track("view_offer", { evento }); o.disconnect(); } }, { threshold: .5 }).observe($("oferta"));
+function markPopupDone() { manualOpened = true; try { sessionStorage.setItem("mp_popup_done", "1"); } catch (e) {} }
+function openForm(origin) { markPopupDone(); track("popup_manual_open", { evento, origem: origin }); Modal.open("m-form"); }
+document.querySelectorAll("[data-cta]").forEach(b => b.addEventListener("click", () => openForm("cta")));
 
-/* CTA fixo: só quando o formulário não está visível e o teclado está fechado */
-const sticky = $("sticky");
-let formVisible = false, kb = false;
-const syncSticky = () => sticky.classList.toggle("show", !formVisible && !kb && scrollY > 240);
+const sticky = $("sticky"); let formVisible = false, kb = false;
+const syncSticky = () => sticky.classList.toggle("show", !formVisible && !kb && !Modal.current && scrollY > 240);
 new IntersectionObserver(([x]) => { formVisible = x.isIntersecting; syncSticky(); }).observe($("oferta"));
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { track("view_offer", { evento }); o.disconnect(); } }, { threshold: .5 }).observe($("oferta"));
 addEventListener("scroll", syncSticky, { passive: true });
 if (window.visualViewport) visualViewport.addEventListener("resize", () => { kb = visualViewport.height < innerHeight * .75; syncSticky(); });
 document.addEventListener("focusin", e => { if (e.target.tagName === "INPUT") { kb = true; syncSticky(); } });
 document.addEventListener("focusout", () => { kb = false; syncSticky(); });
-document.querySelectorAll("[data-cta]").forEach(a => a.addEventListener("click", e => {
-  e.preventDefault(); $("oferta").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
-  setTimeout(() => $("nome").focus({ preventScroll: true }), 450);
-}));
+document.body.addEventListener("modalchange", syncSticky);
 
-/* envio */
-const setBad = (id, bad) => $(id).classList.toggle("bad", bad);
-let busy = false;
+/* POP-UP AUTOMÁTICO: 1x por sessão, só em navegação ativa, sem interromper nada */
+(() => {
+  if (!CFG.POPUP_AUTO_MS) return;
+  try { if (sessionStorage.getItem("mp_popup_done")) return; } catch (e) {}
+  let active = 0, last = performance.now(), inProof = false, touchAt = 0;
+  new IntersectionObserver(([x]) => { inProof = x.isIntersecting; }, { threshold: .35 }).observe($("pratica"));
+  addEventListener("touchstart", () => { touchAt = performance.now(); }, { passive: true });
+  const timer = setInterval(() => {
+    const now = performance.now(), dt = now - last; last = now;
+    if (document.visibilityState === "visible") active += Math.min(dt, 1500);
+    if (active < CFG.POPUP_AUTO_MS) return;
+    const ae = document.activeElement, typing = ae && (ae.tagName === "INPUT" || ae.tagName === "TEXTAREA");
+    if (Modal.current || manualOpened || busy || typing || inProof || now - touchAt < 1500) return;
+    clearInterval(timer);
+    try { if (sessionStorage.getItem("mp_popup_done")) return; sessionStorage.setItem("mp_popup_done", "1"); } catch (e) {}
+    track("popup_auto_open", { evento }); Modal.open("m-form");
+  }, 500);
+})();
 
-function checkoutUrl(nome, tel) {
-  const u = new URL(CFG.CHECKOUT_URL);
-  u.searchParams.set("name", nome);
-  u.searchParams.set("phone", tel);
-  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src"].forEach(k => qs.get(k) && u.searchParams.set(k, qs.get(k)));
-  return u.toString();
+/* SHOWROOM INTERATIVO (iframe carregado só sob demanda) */
+let showKey = null;
+function loadPage(key) {
+  showKey = key; const p = PAGES[key], f = $("frame");
+  $("loadmsg").style.display = "grid"; f.onload = null; f.src = "about:blank";
+  setTimeout(() => { f.onload = () => { $("loadmsg").style.display = "none"; }; f.src = p.url; }, 30);
+  $("alt-link").href = p.url;
+  document.querySelectorAll("#tabs [data-tab]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === key)));
 }
-
-function sendLead(lead) {
-  const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), CFG.TIMEOUT_MS);
-  return fetch(CFG.SHEETS_URL, { method: "POST", mode: "no-cors", signal: ctl.signal, keepalive: true,
-    headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) }).finally(() => clearTimeout(t));
+function openShow(key, from) {
+  track("showroom_open", { evento, pagina: key, origem: from });
+  Modal.open("m-show", c => { c.onClose = () => { $("frame").onload = null; $("frame").src = "about:blank"; }; loadPage(key); });
 }
+document.querySelectorAll("[data-show]").forEach(b => b.addEventListener("click", () => { once("pv_" + b.dataset.show, () => track("view_real_page", { evento, pagina: b.dataset.show })); openShow(b.dataset.show, b.classList.contains("mini") ? "hero" : "lista"); }));
+document.querySelectorAll("#tabs [data-tab]").forEach(t => t.addEventListener("click", () => { track("view_real_page", { evento, pagina: t.dataset.tab }); loadPage(t.dataset.tab); }));
+$("show-cta").addEventListener("click", () => { track("showroom_cta", { evento, pagina: showKey }); markPopupDone(); Modal.open("m-form"); });
 
-$("f").addEventListener("submit", async e => {
-  e.preventDefault();
-  if (busy) return;
-  const nome = $("nome").value.trim().replace(/\s+/g, " ");
-  const digits = $("whats").value.replace(/\D/g, "");
-  const okN = nome.split(" ").filter(Boolean).length >= 2 && nome.length >= 5;
-  const okW = (digits.length === 11 && digits[2] === "9") || digits.length === 10;
-  setBad("fn", !okN); setBad("fw", !okW);
-  $("fail").classList.remove("on");
-  if (!okN || !okW) { track("form_error", { campo: !okN ? "nome" : "whatsapp" }); (!okN ? $("nome") : $("whats")).focus(); return; }
-
-  busy = true; $("btn").disabled = true; $("btn").textContent = "Redirecionando para o pagamento..."; $("under").textContent = "";
-  const tel = "55" + digits;
-  const lead = {
-    lead_id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-    session_id: sid,
-    data: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }),
-    timestamp: new Date().toISOString(),
-    nome, whatsapp: tel,
-    evento: evento,
-    origem: qs.get("origem") || qs.get("utm_source") || "qrcode",
-    utm_source: qs.get("utm_source") || "", utm_medium: qs.get("utm_medium") || "", utm_campaign: qs.get("utm_campaign") || "",
-    status: "lead_capturado", versao: "v2"
-  };
-  track("form_submit", { evento });
-  const url = checkoutUrl(nome, tel);
-  try {
-    await sendLead(lead);
-    track("begin_checkout", { evento });
-    location.href = url;
-  } catch (err) {
-    busy = false; $("btn").disabled = false; $("btn").textContent = "Quero ativar meu Pitch"; $("under").textContent = "Você será direcionado ao pagamento seguro.";
-    track("form_error", { campo: "envio" });
-    const f = $("fail");
-    f.innerHTML = 'Não conseguimos registrar seus dados agora. Verifique sua conexão e tente novamente. Se preferir, <a href="' + url.replace(/"/g, "&quot;") + '">siga para o pagamento</a>.';
-    f.classList.add("on");
-  }
-});
+/* MEU PITCH NA PRÁTICA: carrossel e ampliação de fotos */
+const SHOTS = [
+  { src: "assets/case01-veiculo-lateral.webp", lab: "Case 01 | Veículos personalizados", ttl: "Sua marca por onde você passa.", alt: "Lateral de uma picape adesivada com a marca Luana Mateus Catering e Buffet" },
+  { src: "assets/case01-veiculo-traseira.webp", lab: "Case 01 | Veículos personalizados", ttl: "O QR Code onde todos veem.", alt: "Traseira da picape adesivada com o QR Code do Meu Pitch" },
+  { src: "assets/case01-previa-projeto.webp", lab: "Case 01 | Prévia do projeto", ttl: "Do projeto à rua.", alt: "Prévia do projeto visual do veículo, em três perspectivas" },
+  { src: "assets/case02-acrilico-qrcode.webp", lab: "Case 02 | Materiais personalizados", ttl: "Conexões em cada detalhe.", alt: "Materiais personalizados em acrílico dourado com a marca e o QR Code" },
+  { src: "assets/case03-painel-laboratorio-santa-barbara.webp", lab: "Case 03 | Eventos e espaços físicos", ttl: "Do presencial ao digital.", alt: "Painel personalizado do Laboratório Santa Bárbara com QR Code" }
+];
+const rail = $("rail"), dots = [...$("dots").children], slides = [...rail.children];
+let lbi = 0;
+function showShot(i) { lbi = (i + SHOTS.length) % SHOTS.length; const s = SHOTS[lbi]; const im = $("lb-img"); im.src = s.src; im.alt = s.alt; $("lb-lab").textContent = s.lab; $("lb-ttl").textContent = s.ttl; }
+slides.forEach((s, i) => s.addEventListener("click", () => { track("social_open", { evento, item: i + 1 }); Modal.open("m-lb", () => showShot(i)); }));
+$("lb-prev").addEventListener("click", () => showShot(lbi - 1)); $("lb-next").addEventListener("click", () => showShot(lbi + 1));
+document.addEventListener("keydown", e => { if (Modal.current && Modal.current.id === "m-lb") { if (e.key === "ArrowLeft") showShot(lbi - 1); if (e.key === "ArrowRight") showShot(lbi + 1); } });
+let rt; rail.addEventListener("scroll", () => { once("rail", () => track("social_interact", { evento })); clearTimeout(rt); rt = setTimeout(() => {
+  const c = rail.getBoundingClientRect().left + (parseFloat(getComputedStyle(rail).paddingLeft) || 0); let best = 0, bd = 1e9; slides.forEach((s, i) => { const d = Math.abs(s.getBoundingClientRect().left - c); if (d < bd) { bd = d; best = i; } });
+  dots.forEach((d, i) => d.classList.toggle("on", i === best)); }, 60); }, { passive: true });
+const step = dir => rail.scrollBy({ left: dir * (slides[0].offsetWidth + 12), behavior: "smooth" });
+$("prev").addEventListener("click", () => step(-1)); $("next").addEventListener("click", () => step(1));
 </script>
 </body>
 </html>
