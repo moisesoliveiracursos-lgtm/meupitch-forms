@@ -100,7 +100,7 @@ section.blk{padding:var(--s12) 0}
 .hero{position:relative;display:grid;gap:var(--s5);padding-top:0;padding-bottom:var(--s10);grid-template-areas:"copy" "art" "offer"}
 .hero .copy{grid-area:copy}.hero .art{grid-area:art}.hero .offer{grid-area:offer}
 .kick{margin:0 0 var(--s4);font:600 11px/1.4 var(--mp-font-text);letter-spacing:.18em;color:var(--mp-lilac)}
-h1.display{font-size:clamp(34px,9.4vw,66px);line-height:1.03;letter-spacing:-.03em;margin:0 0 var(--s4);text-wrap:balance}
+h1.display{font-size:clamp(34px,9.4vw,60px);line-height:1.03;letter-spacing:-.03em;margin:0 0 var(--s4);text-wrap:balance}
 h1.display em{font-style:normal;color:var(--mp-lilac)}
 .lead{margin:0;font-size:clamp(16px,4.2vw,19px);line-height:1.55;color:rgba(244,244,244,.84);max-width:30em}
 .offer .name{margin:0 0 var(--s2);display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s3);border-radius:var(--r-pill);background:rgba(224,170,255,.16);border:1px solid rgba(224,170,255,.4);font:600 12px/1.6 var(--mp-font-text);letter-spacing:.04em;color:var(--mp-lilac)}
@@ -143,7 +143,13 @@ h1.display em{font-style:normal;color:var(--mp-lilac)}
 .pg em{display:inline-flex;align-items:center;gap:var(--s2);margin-top:var(--s3);font:600 14px var(--mp-font-text);font-style:normal;color:var(--mp-bright)}
 .pg em::after{content:"";width:16px;height:2px;background:currentColor;transition:width var(--t)}
 .pg:hover em::after{width:26px}
-#pg-nav{display:none}
+#pg-nav{display:none;gap:var(--s2);margin-top:var(--s5)}
+#pg-nav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--mp-purple);cursor:pointer;position:relative;transition:background var(--t)}
+#pg-nav button:hover{background:var(--mp-bright)}
+#pg-nav button::before{content:"";position:absolute;top:50%;left:50%;width:10px;height:10px;border-left:2px solid var(--mp-offwhite);border-bottom:2px solid var(--mp-offwhite);transform:translate(-30%,-50%) rotate(45deg)}
+#pg-nav button.n::before{transform:translate(-70%,-50%) rotate(-135deg)}
+.pgs{align-items:flex-start}
+.pg{display:block}
 /* destaque do bônus (hero e pop-up) */
 .gift{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s4) 0 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:rgba(199,125,255,.2);border:1px solid var(--mp-neon)}
 .gift .tg{flex:none;margin-top:2px;padding:2px var(--s2);border-radius:var(--r-pill);background:var(--mp-neon);color:var(--mp-deep);font:700 10px/1.6 var(--mp-font-text);letter-spacing:.14em;text-transform:uppercase}
