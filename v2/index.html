@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu Pitch | Seu Pitch começa aqui</title>
+<meta name="description" content="Apresente quem você é, seus serviços e suas conexões em uma página profissional, exclusiva e inteligente. Ative seu Meu Pitch.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="icon" href="simbolo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="moises.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --white:#fff; --gray-50:#F5F5F7; --gray-100:#EDEDF0; --line:#E4E4E9;
+  --ink:#19171E; --ink-2:#4B4A55; --ink-3:#6B7280;
+  --brand:#7037DC; --brand-deep:#3D1978; --brand-official:#3C096C; --brand-tint:#F3EEFD;
+  --ok:#16A34A; --err:#C62828;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px; --r-lg:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.55;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* cabeçalho */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.top img{height:28px;width:auto}
+.tag{font-size:10px;line-height:1.25;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--brand-deep);background:var(--brand-tint);padding:6px 10px;border-radius:10px;text-align:right;max-width:52%}
+
+/* hero */
+.hero{display:grid;gap:24px;padding-top:8px;padding-bottom:40px;grid-template-areas:"copy" "offer" "show"}
+.hero .copy{grid-area:copy}.hero .offer{grid-area:offer}.hero .showcase{grid-area:show;min-width:0}
+h1{font-weight:700;font-size:clamp(28px,8vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 12px}
+.lede{font-size:clamp(16px,4.2vw,19px);color:var(--ink-2);margin:0;max-width:30em}
+
+/* oferta */
+.offer{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;scroll-margin-top:12px;box-shadow:0 1px 2px rgba(25,23,30,.05),0 12px 32px -12px rgba(25,23,30,.12)}
+.offer h2{font-size:15px;font-weight:600;color:var(--ink-2);margin:0 0 6px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price strong{font-size:40px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.price span{font-size:14px;color:var(--ink-2)}
+.terms{margin:8px 0 16px;font-size:14px;color:var(--ink-2)}
+.terms b{color:var(--ink);font-weight:600}
+.field{margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px}
+input{display:block;width:100%;height:54px;padding:0 14px;font:500 17px var(--font);color:var(--ink);background:var(--white);border:1px solid #CFCFD6;border-radius:var(--r);transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+input::placeholder{color:#9A9AA5}
+input:hover{border-color:#A9A9B5}
+input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(112,55,220,.2)}
+.field.bad input{border-color:var(--err)}
+.msg{display:none;margin-top:6px;font-size:13px;color:var(--err)}
+.field.bad .msg{display:block}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:var(--r);background:var(--brand);color:#fff;font:600 17px var(--font);cursor:pointer;text-decoration:none;transition:background .15s}
+.btn:hover{background:var(--brand-deep)}
+.btn[disabled]{background:#9B7BE6;cursor:wait}
+.under{margin:10px 0 0;font-size:13px;text-align:center;color:var(--ink-3)}
+.fail{display:none;margin:12px 0 0;padding:12px 14px;border-radius:var(--r);background:#FDECEC;color:#7A1C1C;font-size:14px}
+.fail.on{display:block}
+.fail a{font-weight:600;color:#7A1C1C}
+.incl{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px;color:var(--ink-2)}
+.incl li{display:flex;gap:10px}
+.incl li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;background:var(--ok);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* demonstração */
+.demo{display:flex;justify-content:center;align-items:flex-end;overflow:hidden;padding:4px 0 0;margin:8px 0 0}
+.phone{position:relative;flex:none;width:112px;aspect-ratio:1/2;padding:4px;border-radius:20px;background:#17151B;box-shadow:0 14px 30px -14px rgba(25,23,30,.5)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:16px;background:var(--gray-100)}
+.phone.c{width:146px;z-index:2;border-radius:24px}.phone.c img{border-radius:20px}
+.phone.l{margin-right:-34px;z-index:1}.phone.r{margin-left:-34px;z-index:1}
+.demo-cap{margin:12px 0 0;text-align:center;font-size:13px;color:var(--ink-3)}
+
+/* seções */
+section{padding:48px 0}
+.alt{background:var(--gray-50)}
+.eyebrow{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+h2.t{font-size:clamp(24px,6vw,36px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:0 0 12px}
+.sub{margin:0 0 24px;color:var(--ink-2);max-width:36em}
+
+.bonus{display:grid;gap:14px;padding:22px;border:1px solid var(--brand);border-radius:var(--r-lg);background:var(--brand-tint)}
+.bonus h3{margin:0;font-size:20px;line-height:1.25;font-weight:700}
+.bonus p{margin:0;color:var(--ink-2);font-size:15px}
+.bonus .val{display:flex;align-items:baseline;gap:10px}
+.bonus .val s{color:var(--ink-3);font-weight:500}
+.bonus .val b{font-weight:700}
+.bonus .note{font-size:13px;color:var(--ink-3)}
+.bonus.gone{border-color:var(--line);background:var(--gray-50)}
+
+.proof{display:grid;gap:0;border-top:1px solid var(--line)}
+.proof a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 2px;border-bottom:1px solid var(--line);text-decoration:none;min-height:56px}
+.proof b{display:block;font-weight:600}
+.proof span{display:block;font-size:14px;color:var(--ink-2)}
+.proof em{font-style:normal;font-size:14px;font-weight:600;color:var(--brand);white-space:nowrap}
+
+.ben{display:grid;gap:22px}
+.ben h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.ben p{margin:0;color:var(--ink-2);font-size:15px}
+.ben div{padding-left:16px;border-left:2px solid var(--brand)}
+
+.steps{display:grid;gap:20px;counter-reset:s}
+.step{display:grid;grid-template-columns:36px 1fr;gap:14px}
+.step::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:600;font-size:15px}
+.step h3{margin:0 0 2px;font-size:17px;font-weight:600}
+.step p{margin:0;color:var(--ink-2);font-size:15px}
+
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;padding:12px 2px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;font-weight:400;color:var(--brand);line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 16px;padding:0 2px;color:var(--ink-2);font-size:15px}
+
+.final{background:var(--brand-official);color:#fff;text-align:center}
+.final h2{margin:0 0 10px;font-size:clamp(26px,6.5vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:700}
+.final p{margin:0 auto 22px;color:#E4D8F7;max-width:30em}
+.final .btn{max-width:360px;margin:0 auto;background:#fff;color:var(--brand-official)}
+.final .btn:hover{background:var(--brand-tint)}
+.slogan{margin:28px 0 0;font-size:14px;font-weight:600;letter-spacing:.02em;color:#fff}
+footer{padding:22px 0 96px;font-size:13px;color:var(--ink-3);text-align:center}
+footer a{color:var(--ink-2)}
+
+/* CTA fixo (mobile) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s;visibility:hidden}
+.sticky.show{transform:none;visibility:visible}
+
+@media(min-width:900px){
+  .tag{font-size:11px;max-width:none;white-space:nowrap;border-radius:999px;padding:7px 12px}
+  .wrap{padding:0 32px}
+  .top{height:76px}.top img{height:32px}
+  .hero{grid-template-columns:minmax(0,1fr) 420px;grid-template-areas:"copy offer" "show offer";grid-template-rows:auto 1fr;column-gap:64px;row-gap:20px;align-items:start;padding-top:24px;padding-bottom:72px}
+  .hero .copy{padding-top:12px}
+  .offer{position:sticky;top:20px;padding:26px}
+  .demo{justify-content:center;margin-top:8px}
+  .phone{width:176px;border-radius:28px;padding:5px}.phone img{border-radius:23px}
+  .phone.c{width:224px;border-radius:32px}.phone.c img{border-radius:27px}
+  .phone.l{margin-right:-52px}.phone.r{margin-left:-52px}
+  .demo-cap{text-align:center}
+  section{padding:72px 0}
+  .ben{grid-template-columns:repeat(4,1fr);gap:28px}
+  .steps{grid-template-columns:repeat(3,1fr);gap:32px}
+  .step{grid-template-columns:1fr;gap:12px}
+  .bonus{grid-template-columns:1.2fr 1fr;align-items:center;padding:30px 34px;gap:28px}
+  .faq{max-width:760px}
+  .sticky{display:none}
+  footer{padding-bottom:40px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <img src="logo.png" width="143" height="28" alt="Meu Pitch">
+  <span class="tag">Condição exclusiva deste evento</span>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div class="copy">
+    <h1>Sua imagem profissional merece ir além de um cartão de visitas.</h1>
+    <p class="lede">Apresente quem você é, seus serviços e suas conexões em uma página profissional, exclusiva e inteligente.</p>
+
+  </div>
+
+  <section class="offer" id="oferta" aria-labelledby="oferta-t" style="padding:20px">
+    <h2 id="oferta-t">Ative seu Meu Pitch hoje</h2>
+    <div class="price"><strong>R$ 49,90</strong><span>primeira cobrança</span></div>
+    <p class="terms">Ativação inclusa. <b>Depois, apenas R$ 9,90 por mês.</b></p>
+
+    <form id="f" novalidate>
+      <div class="field" id="fn">
+        <label for="nome">Nome</label>
+        <input id="nome" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Seu nome completo" aria-describedby="nome-e">
+        <div class="msg" id="nome-e" role="alert">Informe seu nome e sobrenome.</div>
+      </div>
+      <div class="field" id="fw">
+        <label for="whats">WhatsApp</label>
+        <input id="whats" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="go" placeholder="(00) 00000-0000" aria-describedby="whats-e">
+        <div class="msg" id="whats-e" role="alert">Informe um WhatsApp válido com DDD.</div>
+      </div>
+      <button class="btn" id="btn" type="submit">Quero ativar meu Pitch</button>
+      <p class="under" id="under">Você será direcionado ao pagamento seguro.</p>
+      <div class="fail" id="fail" role="alert" aria-live="assertive"></div>
+    </form>
+
+    <ul class="incl">
+      <li>Página profissional com apresentação, contatos e WhatsApp</li>
+      <li>Link exclusivo para compartilhar</li>
+      <li>Pix ou cartão. Cancele quando quiser.</li>
+    </ul>
+  </section>
+
+  <div class="showcase">
+    <div class="demo" aria-label="Exemplos reais de páginas Meu Pitch">
+      <div class="phone l"><img src="patricia.webp" width="480" height="960" alt="Página Meu Pitch de Patrícia Zach, comunicação e posicionamento" loading="lazy" decoding="async"></div>
+      <div class="phone c"><img src="moises.webp" width="480" height="960" alt="Página Meu Pitch de Moisés Oliveira, estratégia em networking e vendas" fetchpriority="high" decoding="async"></div>
+      <div class="phone r"><img src="izabela.webp" width="480" height="960" alt="Página Meu Pitch de Izabela Toledo, empresária e comunicadora" loading="lazy" decoding="async"></div>
+    </div>
+    <p class="demo-cap">Páginas reais criadas no Meu Pitch.</p>
+  </div>
+</div>
+
+<section class="alt" id="bonus-sec" aria-labelledby="bonus-t">
+  <div class="wrap">
+    <div class="bonus" id="bonus">
+      <div>
+        <p class="eyebrow" style="margin-bottom:6px">Bônus exclusivo deste evento</p>
+        <h3 id="bonus-t">Upgrade para a Página Completa do Meu Pitch</h3>
+      </div>
+      <div style="display:grid;gap:10px">
+        <div class="val"><span>Valor:</span><s>R$ 997,00</s></div>
+        <p id="bonus-txt">A primeira pessoa que concluir o pagamento neste evento receberá o upgrade para a versão completa como cortesia.</p>
+        <p class="note">Considera-se pagamento concluído quando aprovado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="prova-t">
+  <div class="wrap">
+    <p class="eyebrow">Páginas reais</p>
+    <h2 class="t" id="prova-t">Profissionais que já transformaram a maneira de se apresentar.</h2>
+    <p class="sub">Veja ao vivo como cada página é apresentada a quem recebe o link.</p>
+    <div class="proof">
+      <a href="https://enovia.bio/moisesoliveira" target="_blank" rel="noopener"><div><b>Moisés Oliveira</b><span>Estrategista em networking e vendas</span></div><em>Ver página</em></a>
+      <a href="https://enovia.bio/patriciazach" target="_blank" rel="noopener"><div><b>Patrícia Zach</b><span>Comunicação, mentorias e posicionamento</span></div><em>Ver página</em></a>
+      <a href="https://enovia.bio/izabelatoledo" target="_blank" rel="noopener"><div><b>Izabela Toledo</b><span>Empresária, comunicadora e escritora</span></div><em>Ver página</em></a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="ben-t">
+  <div class="wrap">
+    <h2 class="t" id="ben-t" style="max-width:20em">Mais do que compartilhar seu contato. Compartilhe seu valor.</h2>
+    <div class="ben" style="margin-top:28px">
+      <div><h3>Posicionamento profissional</h3><p>Uma apresentação à altura do seu negócio.</p></div>
+      <div><h3>Conexões inteligentes</h3><p>Compartilhe sua apresentação com um único link.</p></div>
+      <div><h3>Praticidade</h3><p>Suas informações acessíveis diretamente pelo celular.</p></div>
+      <div><h3>Novas oportunidades</h3><p>Facilite o caminho entre uma conexão e um novo negócio.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="como-t">
+  <div class="wrap">
+    <h2 class="t" id="como-t">Sua página profissional em três passos.</h2>
+    <div class="steps" style="margin-top:28px">
+      <div class="step"><div><h3>Ative seu Meu Pitch</h3><p>Preencha seus dados e conclua o pagamento.</p></div></div>
+      <div class="step"><div><h3>Personalize sua página</h3><p>Nossa equipe orientará você sobre o envio das informações necessárias.</p></div></div>
+      <div class="step"><div><h3>Compartilhe seu Pitch</h3><p>Receba seu link exclusivo e apresente seu negócio de maneira profissional.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="faq-t">
+  <div class="wrap faq">
+    <h2 class="t" id="faq-t" style="margin-bottom:24px">Perguntas frequentes</h2>
+    <details><summary>O que é o Meu Pitch?</summary><p>É uma solução de posicionamento profissional: uma página exclusiva e inteligente que reúne sua apresentação, seus contatos, seu WhatsApp e suas redes sociais em um único link.</p></details>
+    <details><summary>O que está incluído na contratação?</summary><p>Sua página profissional Meu Pitch com link exclusivo, apresentação, contatos e WhatsApp. Os detalhes da personalização são alinhados com a nossa equipe após a contratação.</p></details>
+    <details><summary>Preciso instalar algum aplicativo?</summary><p>Não. Sua página abre no navegador do celular de quem recebe o seu link.</p></details>
+    <details><summary>Como funciona a personalização?</summary><p>Depois que o pagamento é concluído, nossa equipe orienta você sobre o envio das informações necessárias para montar a sua página.</p></details>
+    <details><summary>Posso atualizar minhas informações?</summary><p>Sim. Suas informações podem ser atualizadas e a alteração vale para o seu link.</p></details>
+    <details><summary>Como funciona a mensalidade?</summary><p>A primeira cobrança é de R$ 49,90, com a ativação inclusa. Depois, a mensalidade é de R$ 9,90.</p></details>
+    <details><summary>Como funciona o cancelamento?</summary><p>Você pode cancelar a assinatura quando quiser, pela área do assinante do ambiente de pagamento.</p></details>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-t">
+  <div class="wrap">
+    <h2 id="final-t">Transforme conexões em oportunidades.</h2>
+    <p>Tenha uma apresentação profissional à altura do seu negócio.</p>
+    <a class="btn" href="#oferta" data-cta>Quero ativar meu Pitch</a>
+    <p class="slogan">Seu Pitch começa aqui.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Meu Pitch. Dúvidas? <a href="https://wa.me/5562995099289" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#oferta" data-cta>Quero ativar meu Pitch</a></div>
+
+<script>
+"use strict";
+/* ===== CONFIGURAÇÃO ===== */
+const CFG = {
+  SHEETS_URL: "https://script.google.com/macros/s/AKfycbwbRkl_WBm4lkCaOu1yGQWHQIGe_ZRbKiXF2S6GZDHhrgrYJ-yzD95cq57oFTCFf1Xdbg/exec",
+  CHECKOUT_URL: "https://pay.cakto.com.br/38xopxr",
+  TIMEOUT_MS: 7000,
+  GTM_ID: ""            // ex.: "GTM-XXXXXXX". Vazio = sem analytics externo (eventos ficam no dataLayer)
+};
+/* ======================== */
+
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+
+/* analytics sem dados pessoais */
+window.dataLayer = window.dataLayer || [];
+const track = (event, p) => window.dataLayer.push(Object.assign({ event }, p || {}));
+if (CFG.GTM_ID) {
+  window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const s = document.createElement("script"); s.async = true;
+  s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(CFG.GTM_ID);
+  document.head.appendChild(s);
+}
+const sid = (() => { try { let v = sessionStorage.getItem("mp_sid"); if (!v) { v = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)); sessionStorage.setItem("mp_sid", v); } return v; } catch (e) { return "na"; } })();
+const evento = qs.get("evento") || qs.get("origem") || qs.get("utm_campaign") || "";
+track("page_view", { evento });
+
+/* bônus: lê bonus.json (editável sem mexer no código) */
+fetch("bonus.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+  if (j && j.ativo === false) {
+    $("bonus").classList.add("gone");
+    $("bonus-txt").textContent = "O upgrade deste evento já foi conquistado. A oferta do Meu Pitch continua disponível nas condições acima.";
+    document.querySelector("#bonus .note").hidden = true;
+    document.querySelector("#bonus .val s").style.textDecoration = "none";
+  }
+}).catch(() => {});
+
+/* máscara */
+$("whats").addEventListener("input", e => {
+  let d = e.target.value.replace(/\D/g, "").slice(0, 11);
+  if (d.length > 6) d = `(${d.slice(0,2)}) ${d.slice(2, d.length > 10 ? 7 : 6)}-${d.slice(d.length > 10 ? 7 : 6)}`;
+  else if (d.length > 2) d = `(${d.slice(0,2)}) ${d.slice(2)}`;
+  else if (d.length) d = `(${d}`;
+  e.target.value = d;
+});
+
+/* eventos de formulário */
+let started = false;
+["nome", "whats"].forEach(id => $(id).addEventListener("focus", () => { if (!started) { started = true; track("form_start", { evento }); } }));
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { track("view_offer", { evento }); o.disconnect(); } }, { threshold: .5 }).observe($("oferta"));
+
+/* CTA fixo: só quando o formulário não está visível e o teclado está fechado */
+const sticky = $("sticky");
+let formVisible = false, kb = false;
+const syncSticky = () => sticky.classList.toggle("show", !formVisible && !kb && scrollY > 240);
+new IntersectionObserver(([x]) => { formVisible = x.isIntersecting; syncSticky(); }).observe($("oferta"));
+addEventListener("scroll", syncSticky, { passive: true });
+if (window.visualViewport) visualViewport.addEventListener("resize", () => { kb = visualViewport.height < innerHeight * .75; syncSticky(); });
+document.addEventListener("focusin", e => { if (e.target.tagName === "INPUT") { kb = true; syncSticky(); } });
+document.addEventListener("focusout", () => { kb = false; syncSticky(); });
+document.querySelectorAll("[data-cta]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); $("oferta").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
+  setTimeout(() => $("nome").focus({ preventScroll: true }), 450);
+}));
+
+/* envio */
+const setBad = (id, bad) => $(id).classList.toggle("bad", bad);
+let busy = false;
+
+function checkoutUrl(nome, tel) {
+  const u = new URL(CFG.CHECKOUT_URL);
+  u.searchParams.set("name", nome);
+  u.searchParams.set("phone", tel);
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src"].forEach(k => qs.get(k) && u.searchParams.set(k, qs.get(k)));
+  return u.toString();
+}
+
+function sendLead(lead) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), CFG.TIMEOUT_MS);
+  return fetch(CFG.SHEETS_URL, { method: "POST", mode: "no-cors", signal: ctl.signal, keepalive: true,
+    headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(lead) }).finally(() => clearTimeout(t));
+}
+
+$("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (busy) return;
+  const nome = $("nome").value.trim().replace(/\s+/g, " ");
+  const digits = $("whats").value.replace(/\D/g, "");
+  const okN = nome.split(" ").filter(Boolean).length >= 2 && nome.length >= 5;
+  const okW = (digits.length === 11 && digits[2] === "9") || digits.length === 10;
+  setBad("fn", !okN); setBad("fw", !okW);
+  $("fail").classList.remove("on");
+  if (!okN || !okW) { track("form_error", { campo: !okN ? "nome" : "whatsapp" }); (!okN ? $("nome") : $("whats")).focus(); return; }
+
+  busy = true; $("btn").disabled = true; $("btn").textContent = "Redirecionando para o pagamento..."; $("under").textContent = "";
+  const tel = "55" + digits;
+  const lead = {
+    lead_id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+    session_id: sid,
+    data: new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }),
+    timestamp: new Date().toISOString(),
+    nome, whatsapp: tel,
+    evento: evento,
+    origem: qs.get("origem") || qs.get("utm_source") || "qrcode",
+    utm_source: qs.get("utm_source") || "", utm_medium: qs.get("utm_medium") || "", utm_campaign: qs.get("utm_campaign") || "",
+    status: "lead_capturado", versao: "v2"
+  };
+  track("form_submit", { evento });
+  const url = checkoutUrl(nome, tel);
+  try {
+    await sendLead(lead);
+    track("begin_checkout", { evento });
+    location.href = url;
+  } catch (err) {
+    busy = false; $("btn").disabled = false; $("btn").textContent = "Quero ativar meu Pitch"; $("under").textContent = "Você será direcionado ao pagamento seguro.";
+    track("form_error", { campo: "envio" });
+    const f = $("fail");
+    f.innerHTML = 'Não conseguimos registrar seus dados agora. Verifique sua conexão e tente novamente. Se preferir, <a href="' + url.replace(/"/g, "&quot;") + '">siga para o pagamento</a>.';
+    f.classList.add("on");
+  }
+});
+</script>
+</body>
+</html>
