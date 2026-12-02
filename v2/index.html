@@ -24,7 +24,6 @@
   /* tonalidades intermediárias do roxo da marca */
   --mp-vivid:#5A189A; --mp-bright:#7B2CBF; --mp-glow:#9D4EDD;
   --mp-panel:#F0E4F6;
-  --mp-wine:#8E1B3C;            /* faixa de exclusividade (único uso fora da paleta; ver relatório) */
   --mp-ink-2:rgba(17,17,17,.74); --mp-ink-3:rgba(17,17,17,.62);
   --mp-line:rgba(36,0,70,.16); --mp-line-strong:rgba(36,0,70,.32);
   --mp-scrim:rgba(36,0,70,.78);
@@ -71,26 +70,26 @@ section.blk{padding:var(--s12) 0}
 .field input::placeholder{color:var(--mp-ink-3)}
 .field input:hover{border-color:var(--mp-purple)}
 .field input:focus{outline:none;border-color:var(--mp-bright);box-shadow:0 0 0 4px rgba(199,125,255,.45)}
-.field.bad input{border-color:var(--mp-wine);box-shadow:0 0 0 3px rgba(142,27,60,.16)}
-.msg{display:none;align-items:flex-start;gap:var(--s2);margin-top:var(--s2);font-size:13px;font-weight:500;color:var(--mp-wine)}
-.msg::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:var(--mp-wine);color:#fff;font:700 12px/18px var(--mp-font-text);text-align:center}
+.field.bad input{border-color:var(--mp-bright);box-shadow:0 0 0 3px rgba(123,44,191,.22)}
+.msg{display:none;align-items:flex-start;gap:var(--s2);margin-top:var(--s2);font-size:13px;font-weight:500;color:var(--mp-purple)}
+.msg::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;background:var(--mp-purple);color:#fff;font:700 12px/18px var(--mp-font-text);text-align:center}
 .field.bad .msg{display:flex}
 .under{margin:var(--s3) 0 0;text-align:center;font-size:13px;color:var(--mp-ink-3)}
-.fail{display:none;margin:var(--s3) 0 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--mp-panel);border:1px solid var(--mp-wine);color:var(--mp-deep);font-size:14px}
+.fail{display:none;margin:var(--s3) 0 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:var(--mp-panel);border:1px solid var(--mp-bright);color:var(--mp-deep);font-size:14px}
 .fail.on{display:block}
 .fail a{font-weight:600}
 
 /* faixa de exclusividade */
-.strip{position:relative;z-index:60;height:var(--strip);background:var(--mp-wine);color:#fff;overflow:hidden;display:flex;align-items:center}
+.strip{position:relative;z-index:60;height:var(--strip);background:var(--mp-lilac);color:var(--mp-deep);overflow:hidden;display:flex;align-items:center}
 .strip-track{display:flex;flex:none;width:max-content;animation:marq 60s linear infinite;will-change:transform}
 .strip.paused .strip-track{animation-play-state:paused}
 .strip-group{display:flex;flex:none}
 .strip-group span{flex:none;padding:0 var(--s6);font:600 11.5px/var(--strip) var(--mp-font-text);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-.strip-group span::after{content:"";display:inline-block;width:5px;height:5px;margin-left:var(--s6);vertical-align:middle;background:var(--mp-lilac);transform:rotate(45deg)}
+.strip-group span::after{content:"";display:inline-block;width:5px;height:5px;margin-left:var(--s6);vertical-align:middle;background:var(--mp-bright);transform:rotate(45deg)}
 @keyframes marq{to{transform:translateX(-50%)}}
-.strip-btn{position:absolute;right:0;top:0;bottom:0;width:44px;border:0;background:linear-gradient(90deg,rgba(142,27,60,0),var(--mp-wine) 40%);color:#fff;cursor:pointer;display:grid;place-items:center;padding-left:8px}
-.strip-btn i{display:block;width:8px;height:10px;border-left:2.5px solid #fff;border-right:2.5px solid #fff}
-.strip.paused .strip-btn i{width:0;height:0;border-left:9px solid #fff;border-right:0;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.strip-btn{position:absolute;right:0;top:0;bottom:0;width:44px;border:0;background:linear-gradient(90deg,rgba(224,170,255,0),var(--mp-lilac) 40%);color:var(--mp-deep);cursor:pointer;display:grid;place-items:center;padding-left:8px}
+.strip-btn i{display:block;width:8px;height:10px;border-left:2.5px solid var(--mp-deep);border-right:2.5px solid var(--mp-deep)}
+.strip.paused .strip-btn i{width:0;height:0;border-left:9px solid var(--mp-deep);border-right:0;border-top:6px solid transparent;border-bottom:6px solid transparent}
 
 /* hero */
 .on-dark{color:var(--mp-offwhite)}
@@ -98,7 +97,7 @@ section.blk{padding:var(--s12) 0}
 .hero-bg::before{content:"";position:absolute;inset:0;background:url("assets/simbolo.png") no-repeat 112% 52%/min(520px,80vw);opacity:.06;pointer-events:none;filter:brightness(3)}
 .top{position:relative;display:flex;align-items:center;height:68px}
 .top img{height:28px;width:auto}
-.hero{position:relative;display:grid;gap:var(--s6);padding-top:var(--s2);padding-bottom:var(--s10);grid-template-areas:"copy" "art" "offer"}
+.hero{position:relative;display:grid;gap:var(--s5);padding-top:0;padding-bottom:var(--s10);grid-template-areas:"copy" "art" "offer"}
 .hero .copy{grid-area:copy}.hero .art{grid-area:art}.hero .offer{grid-area:offer}
 .kick{margin:0 0 var(--s4);font:600 11px/1.4 var(--mp-font-text);letter-spacing:.18em;color:var(--mp-lilac)}
 h1.display{font-size:clamp(34px,9.4vw,66px);line-height:1.03;letter-spacing:-.03em;margin:0 0 var(--s4);text-wrap:balance}
@@ -121,18 +120,18 @@ h1.display em{font-style:normal;color:var(--mp-lilac)}
 .ph{position:relative;flex:none;padding:0;border:0;background:var(--mp-black);cursor:pointer;aspect-ratio:1/2.02;box-shadow:0 0 0 1.5px rgba(224,170,255,.28),0 26px 60px rgba(17,6,34,.55);transition:transform .4s var(--ease)}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:top;background:var(--mp-deep)}
 .ph::after{content:"";position:absolute;top:8px;left:50%;width:30%;height:7px;transform:translateX(-50%);border-radius:var(--r-pill);background:var(--mp-black)}
-.ph.c{width:164px;padding:5px;border-radius:30px;z-index:3;animation:float 7s ease-in-out infinite}.ph.c img{border-radius:25px}
-.ph.l,.ph.r{width:124px;padding:4px;border-radius:24px;z-index:2;margin-bottom:var(--s6)}
-.ph.l img,.ph.r img{border-radius:20px}
-.ph.l{margin-right:-38px;transform:rotate(-6deg) translateY(12px)}
-.ph.r{margin-left:-38px;transform:rotate(6deg) translateY(12px)}
+.ph.c{width:150px;padding:5px;border-radius:28px;z-index:3;animation:float 7s ease-in-out infinite}.ph.c img{border-radius:23px}
+.ph.l,.ph.r{width:112px;padding:4px;border-radius:22px;z-index:2;margin-bottom:var(--s4)}
+.ph.l img,.ph.r img{border-radius:18px}
+.ph.l{margin-right:-34px;transform:rotate(-6deg) translateY(10px)}
+.ph.r{margin-left:-34px;transform:rotate(6deg) translateY(10px)}
 .ph:hover{transform:translateY(-6px) rotate(0)}
 .ph.c:hover{animation-play-state:paused}
 @keyframes float{50%{transform:translateY(-10px)}}
 .hint{margin:var(--s3) 0 0;text-align:center;font-size:12.5px;color:rgba(244,244,244,.62);position:relative}
 
 /* páginas reais */
-.pgs{display:flex;gap:var(--s4);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--s5) var(--s2);margin:0 calc(var(--s5) * -1);scrollbar-width:none}
+.pgs{display:flex;gap:var(--s4);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--s5);padding:var(--s2) var(--s5) var(--s4);margin:0 calc(var(--s5) * -1);scrollbar-width:none}
 .pgs::-webkit-scrollbar{display:none}
 .pg{flex:none;width:68%;max-width:300px;scroll-snap-align:start;padding:0;border:0;background:none;text-align:left;cursor:pointer}
 .pg .fr{position:relative;display:block;aspect-ratio:1/1.5;padding:5px;border-radius:28px;background:var(--mp-black);overflow:hidden;box-shadow:0 18px 40px rgba(36,0,70,.22);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
@@ -144,6 +143,13 @@ h1.display em{font-style:normal;color:var(--mp-lilac)}
 .pg em{display:inline-flex;align-items:center;gap:var(--s2);margin-top:var(--s3);font:600 14px var(--mp-font-text);font-style:normal;color:var(--mp-bright)}
 .pg em::after{content:"";width:16px;height:2px;background:currentColor;transition:width var(--t)}
 .pg:hover em::after{width:26px}
+#pg-nav{display:none}
+/* destaque do bônus (hero e pop-up) */
+.gift{display:flex;gap:var(--s3);align-items:flex-start;margin:var(--s4) 0 0;padding:var(--s3) var(--s4);border-radius:var(--r-md);background:rgba(199,125,255,.2);border:1px solid var(--mp-neon)}
+.gift .tg{flex:none;margin-top:2px;padding:2px var(--s2);border-radius:var(--r-pill);background:var(--mp-neon);color:var(--mp-deep);font:700 10px/1.6 var(--mp-font-text);letter-spacing:.14em;text-transform:uppercase}
+.gift p{margin:0;font-size:14px;line-height:1.45;color:rgba(244,244,244,.92)}
+.gift p b{color:#fff;font-weight:600}
+.gift.gone{display:none}
 
 /* prova social */
 .panel{background:var(--mp-panel)}
@@ -300,9 +306,10 @@ footer a{color:var(--mp-purple);font-weight:500}
   .ph.l,.ph.r{width:228px;padding:6px;border-radius:36px}.ph.l img,.ph.r img{border-radius:30px}
   .ph.l{margin-right:-64px;transform:rotate(-7deg) translateY(24px)}.ph.r{margin-left:-64px;transform:rotate(7deg) translateY(24px)}
   .ph::after{top:12px;height:9px}
-  .pgs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s10);margin:0;padding:0;overflow:visible}
-  .pg{width:auto;max-width:none}
-  .pg .fr{aspect-ratio:1/1.35}
+  .pgs{gap:var(--s6);margin:0;padding:0 0 var(--s2)}
+  .pg{width:252px;max-width:none}
+  .pg .fr{aspect-ratio:1/1.5}
+  #pg-nav{display:flex}
   .rail{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;grid-template-rows:380px 270px;gap:var(--s4);overflow:visible;margin:0;padding:0}
   .shot{width:auto;max-width:none;aspect-ratio:auto}
   .shot.s1{grid-column:1;grid-row:1 / span 2}
@@ -362,6 +369,7 @@ footer a{color:var(--mp-purple);font-weight:500}
       <div class="price"><strong>R$ 49,90</strong><span>na primeira cobrança</span></div>
       <p class="terms">Ativação inclusa. <b>Depois, apenas R$ 9,90/mês.</b></p>
       <button class="btn" type="button" id="hero-cta" data-cta>Quero ativar meu Pitch <svg class="arr" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
+      <div class="gift" data-gift><span class="tg">Cortesia</span><p>O primeiro pagamento aprovado neste valor leva a <b>Página Completa</b>, avaliada em <b>R$ 997,00</b>.</p></div>
       <p class="safe"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Você será direcionado ao pagamento seguro.</p>
     </div>
   </div>
@@ -377,6 +385,13 @@ footer a{color:var(--mp-purple);font-weight:500}
       <button class="pg" type="button" data-show="moises"><span class="fr"><img src="assets/paginas/moises.webp" width="480" height="960" alt="Página profissional de Moisés Oliveira" loading="lazy" decoding="async"></span><b>Moisés Oliveira</b><span class="r">Estrategista em networking e vendas</span><em>Explorar página</em></button>
       <button class="pg" type="button" data-show="patricia"><span class="fr"><img src="assets/paginas/patricia.webp" width="480" height="960" alt="Página profissional de Patrícia Zach" loading="lazy" decoding="async"></span><b>Patrícia Zach</b><span class="r">Comunicação, mentorias e posicionamento</span><em>Explorar página</em></button>
       <button class="pg" type="button" data-show="izabela"><span class="fr"><img src="assets/paginas/izabela.webp" width="480" height="960" alt="Página profissional de Izabela Toledo" loading="lazy" decoding="async"></span><b>Izabela Toledo</b><span class="r">Empresária, comunicadora e escritora</span><em>Explorar página</em></button>
+      <button class="pg" type="button" data-show="draana"><span class="fr"><img src="assets/paginas/draanaclaudia.webp" width="480" height="960" alt="Página profissional da Drª Ana Cláudia Gonçalves" loading="lazy" decoding="async"></span><b>Drª Ana Cláudia Gonçalves</b><span class="r">Harmonização corporal e rejuvenescimento</span><em>Explorar página</em></button>
+      <button class="pg" type="button" data-show="bruna"><span class="fr"><img src="assets/paginas/brunatomazetti.webp" width="480" height="960" alt="Página profissional da Drª Bruna Tomazetti" loading="lazy" decoding="async"></span><b>Drª Bruna Tomazetti</b><span class="r">Psicóloga e mentora de alta performance emocional</span><em>Explorar página</em></button>
+      <button class="pg" type="button" data-show="chales"><span class="fr"><img src="assets/paginas/chalesdolagocaldasnovas.webp" width="480" height="960" alt="Página profissional dos Chalés do Lago, em Caldas Novas" loading="lazy" decoding="async"></span><b>Chalés do Lago</b><span class="r">Hospedagem de frente para o lago, em Caldas Novas</span><em>Explorar página</em></button>
+      <button class="pg" type="button" data-show="carol"><span class="fr"><img src="assets/paginas/carolpulcineli.webp" width="480" height="960" alt="Página profissional de Carol Pulcineli" loading="lazy" decoding="async"></span><b>Carol Pulcineli</b><span class="r">Assessoria em eventos de alto padrão</span><em>Explorar página</em></button>
+    </div>
+    <div class="rail-nav" id="pg-nav"><button type="button" class="p" id="pg-prev" aria-label="Páginas anteriores"></button><button type="button" class="n" id="pg-next" aria-label="Próximas páginas"></button></div>
+    <div class="x-end" hidden>
     </div>
   </div>
 </section>
@@ -504,6 +519,7 @@ footer a{color:var(--mp-purple);font-weight:500}
       <p class="name">Meu Pitch | Versão Básica</p>
       <div class="price"><strong>R$ 49,90</strong><span>na primeira cobrança</span></div>
       <p class="terms">Ativação inclusa. <b>Depois, apenas R$ 9,90/mês.</b></p>
+      <p class="terms" data-gift style="margin-top:var(--s2);color:var(--mp-lilac)">Cortesia: o primeiro pagamento aprovado neste valor leva a Página Completa (R$ 997,00).</p>
     </div>
     <form id="f-popup" novalidate data-form="popup">
       <div class="field"><label for="p-nome">Nome completo</label>
@@ -527,6 +543,10 @@ footer a{color:var(--mp-purple);font-weight:500}
       <button type="button" role="tab" data-tab="moises">Moisés Oliveira</button>
       <button type="button" role="tab" data-tab="patricia">Patrícia Zach</button>
       <button type="button" role="tab" data-tab="izabela">Izabela Toledo</button>
+      <button type="button" role="tab" data-tab="draana">Drª Ana Cláudia</button>
+      <button type="button" role="tab" data-tab="bruna">Drª Bruna</button>
+      <button type="button" role="tab" data-tab="chales">Chalés do Lago</button>
+      <button type="button" role="tab" data-tab="carol">Carol Pulcineli</button>
     </div>
     <div class="iphone"><div class="scr"><span class="isl"></span><div class="loadmsg" id="loadmsg">Carregando página...</div><iframe id="frame" title="Página profissional de exemplo" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms"></iframe></div></div>
     <div class="after">
@@ -560,7 +580,11 @@ const CFG = {
 const PAGES = {
   moises:  { name: "Moisés Oliveira", url: "https://enovia.bio/moisesoliveira" },
   patricia:{ name: "Patrícia Zach",   url: "https://enovia.bio/patriciazach" },
-  izabela: { name: "Izabela Toledo",  url: "https://enovia.bio/izabelatoledo" }
+  izabela: { name: "Izabela Toledo",  url: "https://enovia.bio/izabelatoledo" },
+  draana:  { name: "Drª Ana Cláudia Gonçalves", url: "https://enovia.bio/draanaclaudia" },
+  bruna:   { name: "Drª Bruna Tomazetti", url: "https://enovia.bio/brunatomazetti" },
+  chales:  { name: "Chalés do Lago", url: "https://enovia.bio/chalesdolagocaldasnovas" },
+  carol:   { name: "Carol Pulcineli", url: "https://enovia.bio/carolpulcineli" }
 };
 const LABEL = "Continuar para o pagamento";
 /* ====================================================================== */
@@ -588,6 +612,7 @@ fetch("bonus.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).the
     $("bonus").classList.add("gone");
     $("bonus-txt").textContent = "O upgrade deste evento já foi conquistado. A oferta do Meu Pitch continua disponível nas condições acima.";
     $("bonus-note").hidden = true;
+    document.querySelectorAll("[data-gift]").forEach(g => g.hidden = true);
     document.querySelector("#bonus .val s").style.textDecoration = "none";
     document.querySelector("#bonus .badge").textContent = "Cortesia já conquistada";
   }
@@ -677,7 +702,8 @@ $("f-inline").addEventListener("focusin", () => { window.__trigger = window.__tr
 
 /* CTA fixo: só quando o CTA da hero saiu da tela, sem modal e sem teclado */
 const sticky = $("sticky"); let heroCta = true, kb = false;
-const syncSticky = () => sticky.classList.toggle("show", !heroCta && !kb && !Modal.current && !$("f-inline").matches(":focus-within"));
+const syncSticky = () => sticky.classList.toggle("show", !heroCta && scrollY > 160 && !kb && !Modal.current && !$("f-inline").matches(":focus-within"));
+addEventListener("scroll", syncSticky, { passive: true });
 new IntersectionObserver(([x]) => { heroCta = x.isIntersecting; syncSticky(); }).observe($("hero-cta"));
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { track("view_offer", { evento }); o.disconnect(); } }, { threshold: .5 }).observe($("oferta"));
 if (window.visualViewport) visualViewport.addEventListener("resize", () => { kb = visualViewport.height < innerHeight * .75; syncSticky(); });
@@ -721,6 +747,11 @@ function openShow(key, from) {
 document.querySelectorAll("[data-show]").forEach(b => b.addEventListener("click", () => { once("pv_" + b.dataset.show, () => track("view_real_page", { evento, pagina: b.dataset.show })); openShow(b.dataset.show, b.classList.contains("ph") ? "hero" : "lista"); }));
 document.querySelectorAll("#tabs [data-tab]").forEach(t => t.addEventListener("click", () => { track("view_real_page", { evento, pagina: t.dataset.tab }); loadPage(t.dataset.tab); }));
 $("show-cta").addEventListener("click", () => { track("showroom_cta", { evento, pagina: showKey }); markPopupDone(); window.__trigger = "showroom"; Modal.open("m-form"); });
+
+/* páginas reais: setas (desktop) */
+const pgs = document.querySelector(".pgs"), pgStep = d => pgs.scrollBy({ left: d * 276, behavior: "smooth" });
+$("pg-prev").addEventListener("click", () => pgStep(-1)); $("pg-next").addEventListener("click", () => pgStep(1));
+pgs.addEventListener("scroll", () => once("pgs", () => track("pages_interact", { evento })), { passive: true });
 
 /* APLICAÇÕES REAIS: carrossel (mobile) e ampliação */
 const SHOTS = [
